@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Tutorial do Serviço Social · Vosz Acompanha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo: #4200AC;
+    --roxo-escuro: #2A006E;
+    --roxo-claro: #EFE8FB;
+    --rosa: #FF00A7;
+    --rosa-claro: #FFE5F6;
+    --texto: #1E1433;
+    --cinza: #5B5470;
+    --linha: #DAD3EA;
+    --aviso: #FFF4D6;
+    --aviso-borda: #E0A100;
+  }
+  @page {
+    size: A4;
+    margin: 18mm 17mm 20mm 17mm;
+    @bottom-left { content: "Vosz Acompanha · Tutorial do Serviço Social · dez/2026"; font: 8.5pt "PT Sans", sans-serif; color: #7A7290; }
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 700 8.5pt "PT Sans", sans-serif; color: #4200AC; }
+  }
+  @page :first { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 11pt/1.5 "PT Sans", "Inter", sans-serif; color: var(--texto); background: #fff; }
+  h1, h2, .display { font-family: "Archivo Black", "Inter", sans-serif; font-weight: 400; color: var(--roxo); }
+  h1 { font-size: 22pt; line-height: 1.15; margin: 0 0 4mm; }
+  h2 { font-size: 14pt; margin: 7mm 0 2.5mm; break-after: avoid; }
+  h3 { font-size: 12pt; color: var(--roxo-escuro); margin: 5mm 0 2mm; break-after: avoid; }
+  p { margin: 0 0 2.6mm; }
+  a { color: var(--roxo); }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  strong { color: var(--roxo-escuro); }
+  .botao { display: inline-block; padding: 0 1.6mm; border: 1px solid var(--roxo); border-radius: 1.6mm; font-weight: 700; color: var(--roxo); background: #fff; font-size: 10pt; line-height: 1.45; white-space: nowrap; }
+  .campo { font-weight: 700; color: var(--roxo-escuro); background: var(--roxo-claro); padding: 0 1.2mm; border-radius: 1mm; }
+
+  /* Capa */
+  .capa { height: 296mm; background: var(--roxo); color: #fff; padding: 24mm 22mm; position: relative; break-after: page; overflow: hidden; }
+  .capa .logo { width: 70mm; }
+  .capa .faixa { position: absolute; right: -30mm; top: 80mm; width: 140mm; height: 140mm; border-radius: 50%; background: radial-gradient(circle at 30% 30%, rgba(255,0,167,.55), rgba(255,0,167,0) 70%); }
+  .capa .tag { display: inline-block; margin-top: 58mm; background: var(--rosa); color: #fff; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 9.5pt; padding: 1.5mm 3.5mm; border-radius: 99px; }
+  .capa h1 { color: #fff; font-size: 40pt; line-height: 1.05; margin: 6mm 0 6mm; position: relative; }
+  .capa .sub { font-size: 15pt; max-width: 140mm; line-height: 1.4; position: relative; }
+  .capa .rodape { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; font-size: 10pt; line-height: 1.55; border-top: 1px solid rgba(255,255,255,.35); padding-top: 5mm; display: flex; justify-content: space-between; gap: 10mm; }
+  .capa .rodape b { color: #fff; }
+
+  /* Sumário */
+  .sumario { break-after: page; }
+  .sumario ol { list-style: none; padding: 0; margin: 5mm 0 0; }
+  .sumario li { margin: 0; border-bottom: 1px dotted var(--linha); }
+  .sumario a { display: flex; align-items: baseline; gap: 3mm; padding: 2.1mm 0; text-decoration: none; color: var(--texto); }
+  .sumario .n { font-family: "Archivo Black", sans-serif; color: var(--rosa); width: 9mm; flex: none; }
+  .sumario .t { flex: 1; font-weight: 700; color: var(--roxo-escuro); }
+  .sumario .t small { display: block; font-weight: 400; color: var(--cinza); font-size: 9.5pt; }
+  .sumario .pg { font-weight: 700; color: var(--roxo); }
+  .sumario li.sub a { padding: 1.2mm 0 1.2mm 12mm; }
+  .sumario li.sub .t { font-weight: 400; font-size: 10pt; }
+
+  /* Seções */
+  .secao { break-before: page; }
+  .secao-topo { display: flex; align-items: center; gap: 4mm; border-bottom: 3px solid var(--rosa); padding-bottom: 3mm; margin-bottom: 4mm; }
+  .secao-topo .num { font-family: "Archivo Black", sans-serif; font-size: 26pt; color: #fff; background: var(--roxo); width: 15mm; height: 15mm; border-radius: 3mm; display: flex; align-items: center; justify-content: center; flex: none; }
+  .secao-topo h1 { margin: 0; }
+  .abrir { display: flex; flex-wrap: wrap; gap: 2mm 5mm; align-items: center; background: var(--roxo-claro); border-radius: 2.5mm; padding: 2.5mm 4mm; margin: 0 0 4mm; font-size: 10pt; }
+  .abrir b { color: var(--roxo); }
+  .abrir a { font-weight: 700; word-break: break-all; }
+  .ref { color: var(--cinza); }
+
+  .caixa { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .caixa > :last-child { margin-bottom: 0; }
+  .caixa .tit { font-weight: 700; display: block; margin-bottom: 1mm; }
+  .dica { background: #F3FBF6; border-left: 4px solid #1E9E5A; }
+  .dica .tit { color: #157244; }
+  .atencao { background: var(--rosa-claro); border-left: 4px solid var(--rosa); }
+  .atencao .tit { color: #B0006F; }
+  .nota { background: #F6F4FA; border-left: 4px solid var(--roxo); }
+  .nota .tit { color: var(--roxo); }
+  .implantacao { background: var(--aviso); border: 2px dashed var(--aviso-borda); }
+  .implantacao .tit { color: #8A5A00; text-transform: uppercase; letter-spacing: .06em; }
+
+  ol.passos { counter-reset: p; list-style: none; padding-left: 0; }
+  ol.passos > li { counter-increment: p; position: relative; padding-left: 10mm; margin-bottom: 2.2mm; }
+  ol.passos > li::before { content: counter(p); position: absolute; left: 0; top: .2mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--rosa); color: #fff; font-weight: 700; font-size: 9.5pt; display: flex; align-items: center; justify-content: center; }
+
+  figure { margin: 3mm 0 5mm; break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid var(--linha); border-radius: 2mm; display: block; }
+  figure.media img { width: 82%; margin: 0 auto; }
+  figure.recorte img { max-height: 125mm; object-fit: cover; object-position: top; }
+  figcaption { font-size: 9pt; color: var(--cinza); margin-top: 1.5mm; text-align: center; }
+  .lado { display: flex; gap: 6mm; align-items: flex-start; break-inside: avoid; }
+  .lado > * { flex: 1; }
+  .lado figure.cel { flex: 0 0 52mm; }
+  .lado figure.cel img { border-radius: 4mm; }
+  .duas { display: flex; gap: 5mm; break-inside: avoid; }
+  .duas figure { flex: 1; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 9.6pt; margin: 2mm 0 4mm; break-inside: auto; }
+  thead { display: table-header-group; }
+  th { background: var(--roxo); color: #fff; text-align: left; padding: 1.8mm 2mm; font-weight: 700; }
+  td { border-bottom: 1px solid var(--linha); padding: 1.6mm 2mm; vertical-align: top; }
+  tr { break-inside: avoid; }
+  tr:nth-child(even) td { background: #FAF8FD; }
+  td.cod { font-weight: 700; color: var(--roxo); white-space: nowrap; }
+  .bloq td { color: #8A8199; }
+  .fluxo { display: flex; flex-wrap: wrap; gap: 1.5mm; align-items: center; margin: 2mm 0 4mm; }
+  .fluxo span { background: var(--roxo); color: #fff; font-weight: 700; border-radius: 99px; padding: .8mm 3mm; font-size: 9.5pt; }
+  .fluxo i { color: var(--rosa); font-style: normal; font-weight: 700; }
+  .etapa { display: flex; gap: 4mm; border: 1px solid var(--linha); border-radius: 2.5mm; padding: 3mm 4mm; margin-bottom: 2.5mm; break-inside: avoid; }
+  .etapa .e { font-family: "Archivo Black", sans-serif; color: #fff; background: var(--rosa); border-radius: 2mm; min-width: 10mm; height: 10mm; display: flex; align-items: center; justify-content: center; font-size: 13pt; flex: none; }
+  .etapa h3 { margin: 0 0 1mm; }
+  .etapa p:last-child, .etapa ul:last-child { margin-bottom: 0; }
+  .check { list-style: none; padding-left: 0; }
+  .check li { padding-left: 7mm; position: relative; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 1.2mm; width: 3.6mm; height: 3.6mm; border: 1.6px solid var(--roxo); border-radius: .8mm; }
+  .contatos td:first-child { font-weight: 700; color: var(--roxo-escuro); width: 55mm; }
+  .evitar { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="capa">
+  <div class="faixa"></div>
+  <img class="logo" src="img/logo-horizontal-negativo.png" alt="Instituto Vosz">
+  <div class="tag">Uso interno · Serviço Social</div>
+  <h1>Vosz Acompanha<br>passo a passo</h1>
+  <p class="sub">Tutorial para a assistente social usar o sistema no dia a dia: famílias, triagem e entrevistas, ocorrências, pauta de quinta, agenda, Bússola e o novo fluxo dos documentos de matrícula.</p>
+  <div class="rodape">
+    <div><b>Para quem:</b> Bruna, papel <b>Serviço Social</b><br><b>Versão:</b> 1.0 · dezembro de 2026</div>
+    <div style="text-align:right"><b>Endereço do sistema:</b><br>vosz-acompanha.lovable.app</div>
+  </div>
+</section>
+
+<!-- SUMÁRIO -->
+<section class="sumario">
+  <h1>Sumário</h1>
+  <p>Clique em qualquer item para ir direto à seção. Em cada seção há também um link que abre a tela certa no sistema.</p>
+  <ol>
+    <li><a href="#s0"><span class="n">0</span><span class="t">Antes de começar<small>Como ler este tutorial e o que aparece no seu menu</small></span><span class="pg" data-pg="s0">–</span></a></li>
+    <li><a href="#s1"><span class="n">1</span><span class="t">Entrar no sistema<small>Convite, senha e "esqueci a senha"</small></span><span class="pg" data-pg="s1">–</span></a></li>
+    <li><a href="#s2"><span class="n">2</span><span class="t">Tela Hoje<small>O que pede atenção agora</small></span><span class="pg" data-pg="s2">–</span></a></li>
+    <li><a href="#s3"><span class="n">3</span><span class="t">Pessoas e famílias<small>Cadastro, vínculos e histórico</small></span><span class="pg" data-pg="s3">–</span></a></li>
+    <li><a href="#s4"><span class="n">4</span><span class="t">Triagem e entrevistas<small>Acolhida, urgência alimentar, entrevista, EBIA, IVAV, pedidos de vaga e irmãos</small></span><span class="pg" data-pg="s4">–</span></a></li>
+    <li><a href="#s5"><span class="n">5</span><span class="t">Ocorrências e pauta de quinta<small>O que cabe ao Serviço Social</small></span><span class="pg" data-pg="s5">–</span></a></li>
+    <li><a href="#s6"><span class="n">6</span><span class="t">Agenda e visitas<small>Contatos, visitas, encaminhamentos e relatório de visita</small></span><span class="pg" data-pg="s6">–</span></a></li>
+    <li><a href="#s7"><span class="n">7</span><span class="t">Lançamentos no Bússola<small>Rascunho → revisada → copiada → lançamento confirmado</small></span><span class="pg" data-pg="s7">–</span></a></li>
+    <li><a href="#s8"><span class="n">8</span><span class="t">Importação do Bússola<small>Só o essencial</small></span><span class="pg" data-pg="s8">–</span></a></li>
+    <li><a href="#s9"><span class="n">9</span><span class="t">Novo fluxo dos documentos de matrícula<small>Em implantação: fluxos, pacotes, assinatura eletrônica e pendências</small></span><span class="pg" data-pg="s9">–</span></a></li>
+    <li class="sub"><a href="#s9-regras"><span class="t">9.1 As cinco regras de ouro</span><span class="pg" data-pg="s9-regras">–</span></a></li>
+    <li class="sub"><a href="#s9-docs"><span class="t">9.2 Os documentos VZ e quem assina</span><span class="pg" data-pg="s9-docs">–</span></a></li>
+    <li class="sub"><a href="#s9-fluxos"><span class="t">9.3 Fluxos do dia a dia (A a H)</span><span class="pg" data-pg="s9-fluxos">–</span></a></li>
+    <li class="sub"><a href="#s9-pacotes"><span class="t">9.4 Pacote de documentos por situação</span><span class="pg" data-pg="s9-pacotes">–</span></a></li>
+    <li class="sub"><a href="#s9-passos"><span class="t">9.5 Passo a passo: do dado completo à via entregue</span><span class="pg" data-pg="s9-passos">–</span></a></li>
+    <li class="sub"><a href="#s9-pend"><span class="t">9.6 Pendências da Diretoria</span><span class="pg" data-pg="s9-pend">–</span></a></li>
+    <li><a href="#s10"><span class="n">10</span><span class="t">Privacidade e quem procurar<small>Boas práticas e contatos para dúvidas</small></span><span class="pg" data-pg="s10">–</span></a></li>
+  </ol>
+</section>
+
+<!-- 0 -->
+<section class="secao" id="s0">
+  <div class="secao-topo"><div class="num">0</div><h1>Antes de começar</h1></div>
+  <p>O <strong>Vosz Acompanha</strong> é o sistema interno do Instituto para acompanhar crianças, famílias e atendimentos. Ele não substitui o Bússola Social: ajuda a organizar o trabalho e a preparar o que depois é lançado lá.</p>
+  <h2>Como ler este tutorial</h2>
+  <ul>
+    <li>Cada seção começa com um quadro <strong>"Abrir no sistema"</strong>. O link leva direto para a tela de que a seção fala.</li>
+    <li>Nas imagens, a <strong style="color:#B0006F">caixa rosa</strong> mostra o botão ou o campo de que o passo fala.</li>
+    <li>Os nomes dos botões aparecem assim: <span class="botao">Salvar rascunho</span>. Os nomes de campos aparecem assim: <span class="campo">Objetivo</span>.</li>
+    <li>Quando o assunto também está no <strong>Manual dos Documentos de Matrícula (MAN-01)</strong>, indicamos a seção, por exemplo <span class="ref">(MAN-01, fluxo E)</span>.</li>
+  </ul>
+  <div class="caixa nota"><span class="tit">Todas as imagens usam dados de demonstração</span>
+    <p>Os prints foram feitos com uma conta de demonstração, que só mostra famílias e crianças inventadas (por exemplo "Rosa Fictícia Percurso" e "Lia Inventada"). Na tela de Hoje aparece o selo <em>dados de demonstração</em>. No seu dia a dia você verá as famílias reais.</p>
+  </div>
+  <h2>O que aparece no seu menu</h2>
+  <p>O papel <strong>Serviço Social</strong> enxerga estas telas, organizadas em três grupos no menu da esquerda:</p>
+  <table>
+    <thead><tr><th style="width:45mm">Grupo</th><th>Telas</th></tr></thead>
+    <tr><td><b>Dia a dia</b></td><td>Hoje · Ocorrências · Pauta de quinta</td></tr>
+    <tr><td><b>Pessoas</b></td><td>Pessoas e famílias · Triagem e entrevistas · Agenda e visitas</td></tr>
+    <tr><td><b>Instituição</b></td><td>Lançamentos no Bússola · Importação do Bússola · Ajuda</td></tr>
+  </table>
+  <p>No celular, o menu fica embaixo da tela (Hoje, Ocorrências, Pauta, Pessoas e <b>Mais</b>, que mostra o resto).</p>
+  <div class="caixa dica"><span class="tit">Ajuda dentro do próprio sistema</span>
+    <p>No topo de cada tela há um texto curto e o link <b>Saiba mais</b>, com os passos daquela tela. Ao lado de vários campos há um <b>?</b>: clique nele para ver a explicação do campo. A tela <a href="https://vosz-acompanha.lovable.app/ajuda">Ajuda</a> reúne o glossário.</p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="secao" id="s1">
+  <div class="secao-topo"><div class="num">1</div><h1>Entrar no sistema</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/entrar">…lovable.app/entrar</a></div>
+  <p>O acesso é individual e <strong>só por convite</strong>. Não existe cadastro aberto, e o sistema não envia e-mails. Quem cria o seu acesso é o administrador técnico.</p>
+
+  <h2>1.1 Primeiro acesso: aceitar o convite</h2>
+  <ol class="passos">
+    <li>O administrador gera um <b>link de convite</b> com o seu nome, e-mail e o papel Serviço Social, e entrega esse link a você pelo canal combinado.</li>
+    <li>Abra o link. A página se chama <b>Aceitar convite</b> e cumprimenta você pelo nome.</li>
+    <li>Em <span class="campo">Nova senha</span>, crie uma senha com <b>pelo menos 12 caracteres</b>. Evite senhas comuns (datas, nomes, "123456…").</li>
+    <li>Repita a senha em <span class="campo">Confirmar senha</span> e clique em <span class="botao">Definir senha</span>.</li>
+    <li>Aparece "Salvamos sua senha". Clique em <span class="botao">Entrar</span> e entre com seu e-mail e a senha nova.</li>
+  </ol>
+  <div class="caixa atencao"><span class="tit">O link é de uso único</span><p>Depois de usado, ele deixa de valer. Não repasse o link a ninguém. Se ele não abrir ou disser que expirou, peça um novo ao administrador.</p></div>
+
+  <h2>1.2 Entrar no dia a dia</h2>
+  <div class="lado">
+    <div>
+      <ol class="passos">
+        <li>Abra o endereço do sistema e vá em <b>/entrar</b> (link acima).</li>
+        <li>Preencha <span class="campo">E-mail</span> e <span class="campo">Senha</span>.</li>
+        <li>Clique em <span class="botao">Entrar</span>. O sistema abre a tela <b>Hoje</b>.</li>
+      </ol>
+      <p>Se aparecer <i>"Confira o e-mail e a senha e tente novamente"</i>, verifique se digitou certo (maiúsculas contam). Se aparecer <i>"Este acesso está inativo ou não tem papel vigente"</i>, fale com o administrador.</p>
+      <p><b>Para sair</b>, use o ícone de porta com seta no canto superior direito. Saia sempre ao usar um computador compartilhado.</p>
+    </div>
+    <figure class="cel"><img src="img/01-entrar-celular.png" alt="Tela de entrada no celular"><figcaption>Entrada pelo celular</figcaption></figure>
+  </div>
+  <figure><img src="img/01-entrar-desktop.png" alt="Tela de entrada no computador"><figcaption>Tela "Que bom ver você": preencha e-mail e senha e clique em Entrar.</figcaption></figure>
+
+  <h2>1.3 Esqueci a senha</h2>
+  <div class="lado">
+    <div>
+      <ol class="passos">
+        <li>Na tela de entrada, clique em <b>Esqueci minha senha</b>. A tela muda para <b>Recuperar acesso</b>.</li>
+        <li>Informe seu e-mail e clique em <span class="botao">Solicitar orientação</span>.</li>
+        <li>O sistema <b>não manda e-mail</b>. Avise o administrador técnico: ele gera um <b>link de redefinição</b> só para você.</li>
+        <li>Abra o link. A página <b>Redefinir senha</b> funciona como o convite: nova senha, confirmação e <span class="botao">Definir senha</span>.</li>
+      </ol>
+    </div>
+    <figure style="flex:0 0 85mm"><img src="img/01-recuperar-acesso.png" alt="Recuperar acesso"><figcaption>Tela "Recuperar acesso"</figcaption></figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="secao" id="s2">
+  <div class="secao-topo"><div class="num">2</div><h1>Tela Hoje</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/hoje">…lovable.app/hoje</a></div>
+  <p>É a primeira tela depois de entrar. Ela mostra, em números, <strong>o que pede atenção agora</strong>. Os cartões em <b>rosa</b> são os que têm pendência. Cada número leva à lista correspondente.</p>
+  <figure class="media"><img src="img/02-hoje.png" alt="Tela Hoje"><figcaption>Tela Hoje do Serviço Social. Comece pelos cartões em rosa.</figcaption></figure>
+  <h2>Registros dos professores</h2>
+  <table>
+    <thead><tr><th style="width:52mm">Cartão</th><th>O que significa</th><th style="width:38mm">Onde resolver</th></tr></thead>
+    <tr><td><b>Urgências abertas</b></td><td>Registros marcados como urgentes ainda sem triagem.</td><td>Ocorrências</td></tr>
+    <tr><td><b>Aguardando triagem</b></td><td>Registros que ainda esperam a sua triagem.</td><td>Ocorrências</td></tr>
+    <tr><td><b>Pedidos de orientação</b></td><td>Professores aguardando uma devolutiva.</td><td>Pauta de quinta</td></tr>
+    <tr><td><b>Falhas de aviso</b></td><td>Registros cujo e-mail de aviso não foi entregue.</td><td>Avise o administrador</td></tr>
+    <tr><td><b>Casos na próxima pauta</b></td><td>Casos ainda não discutidos na reunião de quinta.</td><td>Pauta de quinta</td></tr>
+    <tr><td><b>Ações vencidas</b></td><td>Ações combinadas com prazo já passado.</td><td>Pauta de quinta</td></tr>
+    <tr><td><b>Orientações sem ciência</b></td><td>Orientações publicadas que o professor ainda não respondeu.</td><td>Pauta de quinta</td></tr>
+  </table>
+  <h2>Agenda, encaminhamentos e Bússola</h2>
+  <table>
+    <thead><tr><th style="width:52mm">Cartão</th><th>O que significa</th><th style="width:38mm">Onde resolver</th></tr></thead>
+    <tr><td><b>Necessidade alimentar imediata</b></td><td>Famílias que disseram não ter comida para hoje e aguardam providência.</td><td>Triagem e entrevistas</td></tr>
+    <tr><td><b>Contatos de hoje</b></td><td>Escutas, visitas e telefonemas marcados para hoje.</td><td>Agenda e visitas</td></tr>
+    <tr><td><b>Falta registrar o que aconteceu</b></td><td>Contatos com horário passado e ainda sem desfecho.</td><td>Agenda e visitas</td></tr>
+    <tr><td><b>Retornos de encaminhamento vencidos</b></td><td>Encaminhamentos cujo prazo para cobrar retorno já passou.</td><td>Agenda › Encaminhamentos</td></tr>
+    <tr><td><b>Falta registrar no Bússola</b></td><td>Sínteses ainda sem lançamento confirmado.</td><td>Lançamentos no Bússola</td></tr>
+  </table>
+  <div class="lado">
+    <div>
+      <div class="caixa dica"><span class="tit">Uma rotina simples para começar o dia</span>
+        <ol>
+          <li><b>Necessidade alimentar imediata</b> e <b>Urgências abertas</b> primeiro.</li>
+          <li>Depois, <b>Aguardando triagem</b> e <b>Falta registrar o que aconteceu</b>.</li>
+          <li>Antes de quinta: <b>Casos na próxima pauta</b> e <b>Ações vencidas</b>.</li>
+          <li>No fim da semana: <b>Falta registrar no Bússola</b> e <b>Retornos vencidos</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <figure class="cel"><img src="img/02-hoje-celular.png" alt="Hoje no celular"><figcaption>Hoje no celular</figcaption></figure>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="secao" id="s3">
+  <div class="secao-topo"><div class="num">3</div><h1>Pessoas e famílias</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/pessoas">…lovable.app/pessoas</a></div>
+  <p>Aqui fica o cadastro de crianças, responsáveis e os vínculos de cada família. Cada família tem um <b>código</b>: os que começam com <b>BUS-</b> vieram do Bússola; os que começam com <b>VZ-</b> foram criados no próprio Vosz Acompanha.</p>
+  <h2>Encontrar uma família</h2>
+  <ol class="passos">
+    <li>No campo <span class="campo">Buscar por nome civil, social ou código</span>, digite parte do nome ou o código.</li>
+    <li>Clique no código da família na lista da esquerda. À direita aparecem as pessoas, os vínculos e o histórico.</li>
+  </ol>
+  <figure class="media"><img src="img/03-pessoas-familia.png" alt="Família aberta em Pessoas e famílias"><figcaption>Família de demonstração aberta: pessoas, vínculos e histórico de alterações.</figcaption></figure>
+  <h2>O que dá para fazer na família</h2>
+  <ul>
+    <li><span class="botao">Adicionar pessoa e vínculo</span>: inclui alguém (nome civil, nome social, nascimento, parentesco, se mora no domicílio e contato). Pessoa, vínculo e contato são gravados juntos.</li>
+    <li><b>Alterar família</b> e <b>Alterar pessoa e contato</b>: corrigem dados.</li>
+    <li><b>Encerrar vínculo familiar</b>: quando a pessoa deixa de fazer parte da família. O vínculo antigo não é apagado; fica como "Vínculo encerrado".</li>
+    <li><b>Histórico de alterações</b>: mostra quem mudou o quê e quando. Ninguém consegue apagar esse histórico.</li>
+  </ul>
+  <div class="caixa atencao"><span class="tit">Antes de criar uma pessoa nova</span>
+    <p>O sistema confere se já existe alguém parecido. Se aparecer um aviso de possível duplicidade, compare com calma e escolha <b>Usar pessoa já cadastrada</b> quando for a mesma pessoa. Só use <b>Criar nova pessoa após conferência</b> quando tiver certeza de que é outra pessoa. O sistema nunca junta cadastros sozinho.</p>
+  </div>
+  <div class="caixa nota"><span class="tit">O que não escrever aqui</span><p>No campo de observação, o próprio sistema lembra: <i>"Não inclua renda, diagnóstico ou relato clínico."</i> Esses assuntos têm lugar próprio (entrevista e registros restritos).</p></div>
+  <p>Para famílias que chegam pedindo vaga, o caminho mais prático é cadastrar pela <b>Triagem e entrevistas</b> (próxima seção), que já abre o pedido de vaga de cada criança.</p>
+</section>
+
+<!-- 4 -->
+<section class="secao" id="s4">
+  <div class="secao-topo"><div class="num">4</div><h1>Triagem e entrevistas</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/triagem">…lovable.app/triagem</a> <span class="ref">· MAN-01, fluxos A, D e E</span></div>
+  <p>É a tela principal do Serviço Social para quem chega pedindo vaga e para a renovação anual. Nela você encontra a família, registra a <b>acolhida</b>, confere os dados, faz a <b>entrevista socioeconômica</b> e acompanha o <b>pedido de vaga de cada criança</b>.</p>
+
+  <h2>4.1 A fila de famílias</h2>
+  <figure><img src="img/04-triagem-fila.png" alt="Fila da triagem"><figcaption>A fila: busca, filtros e o botão para cadastrar uma família nova.</figcaption></figure>
+  <p>Use os filtros para achar o que precisa: <b>Entrevistas em andamento</b> (para retomar), <b>Entrevista pendente</b>, <b>Renovação</b>, <b>Nova candidatura</b>, <b>Divergência cadastral</b> e <b>Ação imediata</b> (famílias com urgência alimentar). Cada família mostra o código, o responsável, quantos membros e pedidos tem e, quando houver, o resultado do IVAV.</p>
+
+  <h2>4.2 Cadastrar uma família nova</h2>
+  <ol class="passos">
+    <li>Clique em <span class="botao">Cadastrar nova família</span>.</li>
+    <li>Preencha o <span class="campo">Responsável</span> e, se souber, o nascimento.</li>
+    <li>Para cada criança: nome, nascimento, <span class="campo">Turno pretendido</span> e serviço. Para mais de uma, clique em <b>Acrescentar outra criança</b>.</li>
+    <li>Clique em <span class="botao">Cadastrar e abrir a família</span>. O sistema cria a família com código <b>VZ-</b> e abre um pedido de vaga "Nova candidatura" para cada criança.</li>
+  </ol>
+  <figure class="recorte"><img src="img/04-triagem-nova-familia.png" alt="Formulário de família nova"><figcaption>Formulário de família nova (vazio). A data do pedido de cada criança é a de hoje e não muda depois.</figcaption></figure>
+  <div class="caixa nota"><span class="tit">Pode deixar em branco</span><p>O identificador do Bússola pode ficar vazio. A família nova não precisa existir no Bússola para ser atendida aqui.</p></div>
+
+  <h2>4.3 Acolhida e urgência alimentar</h2>
+  <p>Logo no início do atendimento, pergunte: <b>"Vocês têm comida suficiente em casa para hoje?"</b> Marque <b>Sim</b>, <b>Não</b> ou <b>Não respondeu</b>, escreva uma observação se quiser e clique em <span class="botao">Registrar resposta</span>.</p>
+  <figure><img src="img/04-triagem-acolhida.png" alt="Acolhida com urgência alimentar"><figcaption>Quando a resposta é "Não", abre-se a tarefa "Necessidade alimentar imediata".</figcaption></figure>
+  <ol class="passos">
+    <li>Se a resposta for <b>Não</b>, o sistema abre a tarefa <b>Necessidade alimentar imediata</b>. Ela aparece em <b>Hoje</b> e a família ganha a etiqueta <b>Ação imediata</b> na fila.</li>
+    <li>Clique em <span class="botao">Assumir</span> para dizer que você está cuidando.</li>
+    <li>Depois de agir, preencha <span class="campo">Providência tomada</span> e <span class="campo">Retorno</span> e clique em <span class="botao">Registrar e concluir</span>.</li>
+  </ol>
+  <div class="caixa atencao"><span class="tit">Não espere a entrevista</span><p>A urgência alimentar é tratada <b>mesmo que a entrevista esteja incompleta</b>. Essa pergunta é separada da EBIA e <b>não dá pontos</b> no IVAV. O fluxo detalhado de providências ainda será enviado pelo Instituto; até lá, a equipe decide a providência adequada.</p></div>
+
+  <h2>4.4 Pedido de vaga: um por criança</h2>
+  <p>No quadro <b>Membros e pedidos de vaga</b> aparecem todos da família. Cada criança tem o <b>próprio pedido</b>, que pode ser <b>Nova candidatura</b> ou <b>Renovação semestral</b>.</p>
+  <figure><img src="img/04-triagem-pedido-vaga.png" alt="Abrir pedido de vaga"><figcaption>Abrir pedido de vaga para uma criança já cadastrada (preenchido sem salvar).</figcaption></figure>
+  <ol class="passos">
+    <li>Clique em <span class="botao">Abrir pedido de vaga</span>.</li>
+    <li>Em <span class="campo">Criança</span>, escolha a criança. Se ela ainda não está cadastrada, deixe <b>Novo membro da família</b> e preencha nome e nascimento.</li>
+    <li>Escolha o <span class="campo">Tipo de pedido</span>, o <span class="campo">Serviço</span> e o <span class="campo">Turno pretendido</span>.</li>
+    <li>Clique em <span class="botao">Abrir pedido</span>.</li>
+  </ol>
+  <p>O pedido começa como <b>Aguardando entrevista</b>. Quando a entrevista da família é concluída, ele passa para <b>Pronta para classificação</b>. A data do pedido nunca muda por causa da entrevista.</p>
+
+  <h2>4.5 Entrevista socioeconômica (uma por família)</h2>
+  <p>A entrevista é <b>da família</b> e vale para todos os pedidos de vaga do ciclo. Ela pode ser feita aos poucos: você salva, para e retoma depois exatamente de onde parou.</p>
+  <figure><img src="img/04-triagem-membros-entrevista.png" alt="Quadro da entrevista"><figcaption>Quadro "Entrevista socioeconômica" com uma entrevista em andamento e as pendências listadas.</figcaption></figure>
+  <ol class="passos">
+    <li>Clique em <span class="botao">Iniciar entrevista</span> (família nova), <span class="botao">Retomar entrevista</span> (rascunho já começado) ou <span class="botao">Atualizar entrevista</span> (renovação de uma entrevista concluída). O sistema já traz o que sabe do cadastro e da entrevista anterior; confirme com a pessoa entrevistada.</li>
+    <li>Preencha as seções na ordem em que a conversa acontecer. Não precisa terminar tudo de uma vez.</li>
+    <li>Sempre que parar, clique em <span class="botao">Salvar rascunho</span>.</li>
+    <li>Confira a lista de <b>pendências</b> embaixo do resumo (por exemplo, "renda: renda desconhecida ou recusada").</li>
+    <li>Quando não houver mais pendências, o botão <span class="botao">Concluir entrevista</span> fica liberado. Ao concluir, os pedidos das crianças seguem para classificação.</li>
+  </ol>
+  <figure><img src="img/04-triagem-salvar-concluir.png" alt="Salvar rascunho e concluir"><figcaption>"Salvar rascunho" e "Concluir entrevista". Com pendências, o botão de concluir fica apagado.</figcaption></figure>
+
+  <h3>As seções da entrevista</h3>
+  <table>
+    <thead><tr><th style="width:48mm">Seção</th><th>O que registrar</th></tr></thead>
+    <tr><td><b>1. Composição do domicílio</b></td><td>Pessoa entrevistada, quantas pessoas moram na casa e se mora alguém com menos de 18 anos. Essa resposta decide se a EBIA terá 14 ou 8 perguntas. Se não der para confirmar, a segurança alimentar fica pendente.</td></tr>
+    <tr><td><b>2. Renda</b></td><td>Informou a renda (valor total da casa, período e fontes, dizendo se benefícios já estão incluídos), renda zero confirmada, não sabe ou prefere não informar.</td></tr>
+    <tr><td><b>3. Segurança alimentar (EBIA)</b></td><td>Perguntas sobre os últimos três meses, respondidas pela pessoa que cuida da alimentação da casa: Sim, Não, Não sabe ou Prefere não responder.</td></tr>
+    <tr><td><b>4. Demais dimensões</b></td><td>Trabalho e estabilidade · Moradia e território · Carga de cuidado · Saúde, deficiência e barreiras · Acesso a direitos · Rede e choque recente. Em cada uma, escolha o nível e escreva a evidência que explica a escolha.</td></tr>
+  </table>
+  <div class="duas">
+    <figure><img src="img/04-triagem-entrevista-secao1.png" alt="Seções 1 e 2"><figcaption>Seções 1 (composição) e 2 (renda).</figcaption></figure>
+    <figure><img src="img/04-triagem-ebia.png" alt="EBIA"><figcaption>Seção 3: perguntas da EBIA.</figcaption></figure>
+  </div>
+  <div class="caixa nota"><span class="tit">Mãe solo</span><p>A pergunta "A responsável é mãe solo?" (sim, não ou não informado) <b>não dá bônus</b>. Ela serve para orientar a avaliação da carga de cuidado.</p></div>
+
+  <h3>EBIA e IVAV: como ler o resultado</h3>
+  <p>O <b>IVAV</b> soma oito dimensões e vai de <b>0 a 100</b>. A renda usa o salário mínimo da política; a segurança alimentar usa a EBIA. Uma dimensão sem resposta <b>fica pendente</b>, não vira zero.</p>
+  <figure><img src="img/04-triagem-ivav.png" alt="Resultado do IVAV"><figcaption>Resumo de uma entrevista concluída: pontos de cada dimensão e o total.</figcaption></figure>
+  <table>
+    <thead><tr><th>Faixa</th><th>Retorno previsto</th></tr></thead>
+    <tr><td>Vulnerabilidade menor</td><td>em até 180 dias</td></tr>
+    <tr><td>Vulnerabilidade moderada</td><td>em até 90 dias</td></tr>
+    <tr><td>Vulnerabilidade alta</td><td>em até 90 dias</td></tr>
+    <tr><td>Vulnerabilidade crítica</td><td>em até 30 dias</td></tr>
+  </table>
+  <div class="caixa atencao"><span class="tit">Os pesos ainda são uma minuta</span><p>O sistema mostra "Política minuta-blueprint-2026 · minuta simulada, pesos aguardam aprovação". Enquanto a Direção não aprovar os pesos, use o resultado como apoio, não como decisão final. E lembre: <b>a pontuação do IVAV nunca vai para contrato, termo ou comunicado</b> (MAN-01, regra 4).</p></div>
+
+  <h2>4.6 Dados conhecidos e aviso de privacidade</h2>
+  <ul>
+    <li><b>Dados conhecidos para conferir</b>: dados que vieram do Bússola. Confira cada um com a família e clique em <span class="botao">Confirmar</span> ou escreva o valor novo e clique em <span class="botao">Registrar mudança</span>. Sua revisão fica com data e autoria e <b>não é apagada</b> por uma nova importação.</li>
+    <li><b>Aviso de privacidade</b>: escolha o <span class="campo">Canal</span> (por exemplo, "Presencial na entrevista") e registre <span class="botao">Registrar entrega do aviso</span> e/ou <span class="botao">Registrar ciência</span>. A importação do Bússola não comprova que a família recebeu o aviso; isso precisa ser registrado aqui. O texto integral do aviso ainda será enviado pelo Instituto.</li>
+  </ul>
+
+  <h2>4.7 Irmão pedindo vaga (família já atendida)</h2>
+  <p class="ref">MAN-01, fluxo E</p>
+  <figure><img src="img/04-triagem-irmao.png" alt="Irmão com pedido próprio"><figcaption>"Davi Irmão Fictício" ganhou pedido próprio e aproveitou a entrevista concluída da família.</figcaption></figure>
+  <ol class="passos">
+    <li>Abra a família na Triagem.</li>
+    <li>Clique em <span class="botao">Abrir pedido de vaga</span> e escolha a criança (ou <b>Novo membro da família</b>, se ela ainda não estiver cadastrada). Tipo: <b>Nova candidatura</b>.</li>
+    <li>Se a entrevista da família está concluída e ainda válida, <b>não é preciso repetir a entrevista</b>: o pedido do irmão segue para <b>Pronta para classificação</b>.</li>
+  </ol>
+  <div class="caixa nota"><span class="tit">Cada criança é um caso próprio</span><p>Mesmo aproveitando a entrevista, cada criança terá seu próprio contrato, termos, documentos e histórico. O <b>VZ-06</b> (retirada), o <b>VZ-07</b> (imagem) e o <b>VZ-09</b> (saúde) são preenchidos <b>para cada criança</b>. O irmão candidato não aparece na lista de alunos do professor e não tem matrícula até ser aprovado.</p></div>
+  <div class="caixa dica"><span class="tit">Renovação anual (MAN-01, fluxo D)</span><p>Quando a análise anual estiver para vencer, avise a família com pelo menos 30 dias de antecedência, use <span class="botao">Atualizar entrevista</span>, confira os dados de renda e composição e conclua. Se o perfil mudou, converse com a família, mantenha a criança até o fim do semestre em curso e leve o caso à Coordenação.</p></div>
+</section>
+
+<!-- 5 -->
+<section class="secao" id="s5">
+  <div class="secao-topo"><div class="num">5</div><h1>Ocorrências e pauta de quinta</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/ocorrencias">…lovable.app/ocorrencias</a> · <a href="https://vosz-acompanha.lovable.app/pauta">…lovable.app/pauta</a></div>
+  <p>Os professores registram o que observam nas crianças. <strong>A triagem desses registros é do Serviço Social</strong>: a Direção também vê as ocorrências e a pauta, mas quem decide o destino de cada registro e quem publica orientação ao professor é você.</p>
+
+  <h2>5.1 Ocorrências: ler e fazer a triagem</h2>
+  <figure><img src="img/05-ocorrencias-lista.png" alt="Lista de ocorrências"><figcaption>Lista de ocorrências. Os urgentes aparecem primeiro.</figcaption></figure>
+  <ol class="passos">
+    <li>Use os filtros de período, <b>Só urgentes</b>, <b>Só aguardando triagem</b>, turma e tipo de apoio pedido.</li>
+    <li>Abra o registro. Leia o que chamou atenção, a frequência, de onde vem a informação, o que foi feito, o resultado, o apoio pedido e as <b>informações acrescentadas</b> depois.</li>
+    <li>No quadro <b>O que fazer com este registro</b>, escolha um destino:
+      <ul>
+        <li><b>Vincular a um caso aberto desta criança</b>: novo episódio de um acompanhamento que já existe.</li>
+        <li><b>Abrir um novo caso</b>: começa um acompanhamento para a criança.</li>
+        <li><b>Pedir informação ao professor</b>: escreva em <span class="campo">O que você precisa saber</span>. A triagem fica aberta até a resposta, que volta como complemento datado.</li>
+        <li><b>Registrar sem acompanhamento</b>: fica no histórico; não abre caso nem devolutiva.</li>
+      </ul></li>
+    <li>Quando for caso, escolha o <span class="campo">Caso</span> e o <span class="campo">Responsável pelo caso</span>, marque <b>Levar à pauta da próxima quinta-feira</b> se for o caso e escreva a <span class="campo">Nota da triagem</span> (visível só para a equipe de acompanhamento).</li>
+    <li>Clique em <span class="botao">Concluir triagem</span>.</li>
+  </ol>
+  <figure><img src="img/05-ocorrencia-triagem.png" alt="Triagem de um registro"><figcaption>O quadro de triagem com os quatro destinos possíveis.</figcaption></figure>
+
+  <h2>5.2 Pauta de quinta</h2>
+  <p>A pauta da próxima quinta <b>se monta sozinha</b> com: casos novos da triagem (urgentes sempre), casos adiados ou não discutidos na semana anterior, casos com ação vencida e casos em que o professor contou o resultado.</p>
+  <figure class="media"><img src="img/05-pauta.png" alt="Pauta de quinta"><figcaption>Cada caso traz quatro quadros e os botões para registrar o que foi decidido.</figcaption></figure>
+  <p>Em cada caso, leia os quatro quadros: <b>Último combinado</b>, <b>O que foi feito</b>, <b>Resultado</b> e <b>O que segue aberto</b>. Depois use os botões:</p>
+  <table>
+    <thead><tr><th style="width:55mm">Botão</th><th>Para que serve</th></tr></thead>
+    <tr><td><span class="botao">Registrar decisão</span></td><td>Escreva o que foi decidido e as <b>ações combinadas</b>, cada uma com responsável e prazo.</td></tr>
+    <tr><td><span class="botao">Publicar orientação ao professor</span></td><td><b>Só o Serviço Social publica.</b> Preencha o que o professor deve fazer (uma conduta concreta para a sala), o que observar, por quanto tempo e até quando responder. O professor vê só a orientação, nunca a discussão interna.</td></tr>
+    <tr><td><span class="botao">Registrar contribuição</span></td><td>Sua leitura profissional. Escolha quem pode ler: a equipe de acompanhamento ou <b>Restrito: só eu e o responsável pelo caso</b>.</td></tr>
+    <tr><td><span class="botao">Marcar como discutido</span></td><td>Tira o caso da pauta desta semana.</td></tr>
+    <tr><td><b>Adiar para a próxima quinta</b></td><td>O caso volta na pauta seguinte.</td></tr>
+    <tr><td><b>Encerrar acompanhamento</b></td><td>Encerra o caso, com o motivo do encerramento.</td></tr>
+    <tr><td><b>Histórico do caso</b></td><td>Registros, decisões, ações, orientações e contribuições anteriores.</td></tr>
+  </table>
+  <p>No fim da página, escreva a <span class="campo">Ata da reunião</span> (opcional), marque <b>A reunião aconteceu</b> e clique em <span class="botao">Salvar ata</span>. A aba <b>Casos em acompanhamento</b> mostra todos os casos abertos, mesmo fora da pauta.</p>
+  <div class="caixa dica"><span class="tit">Quando o professor responde</span><p>O professor marca a orientação como lida, como aplicada e conta como foi. Esse retorno aparece no quadro <b>Resultado</b>. Se ele pedir nova conversa, o caso volta sozinho para a pauta.</p></div>
+</section>
+
+<!-- 6 -->
+<section class="secao" id="s6">
+  <div class="secao-topo"><div class="num">6</div><h1>Agenda e visitas</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/agenda">…lovable.app/agenda</a></div>
+  <p>Aqui você agenda e registra <b>escutas, visitas domiciliares, telefonemas e consultas</b>, e acompanha os <b>encaminhamentos</b> até o retorno. A regra mais importante: <strong>agendado não é realizado</strong>. Depois do horário, registre o que aconteceu.</p>
+  <p>As abas: <b>Próximos</b> · <b>Falta registrar</b> · <b>Realizados e encerrados</b> · <b>Encaminhamentos</b>.</p>
+
+  <h2>6.1 Agendar um contato</h2>
+  <ol class="passos">
+    <li>Clique em <span class="botao">Novo contato</span>.</li>
+    <li>Em <b>Como este contato nasceu</b>, escolha <b>Vou agendar</b> ou <b>A família ligou agora</b>.</li>
+    <li>Ligue ao <span class="campo">Caso</span>, se houver (assim o contato entra no histórico do acompanhamento), e marque as <b>crianças tratadas neste contato</b>. Um mesmo encontro pode tratar de várias crianças da família.</li>
+    <li>Escolha <span class="campo">Tipo</span>, <span class="campo">Onde</span>, <span class="campo">Data e hora marcadas</span> e <span class="campo">Responsável</span>; escreva o <span class="campo">Objetivo</span>, a <span class="campo">Preparação</span> e os <span class="campo">Participantes</span>.</li>
+    <li>Em <span class="campo">Quem pode ler</span>, escolha <b>Equipe de acompanhamento</b> ou <b>Restrito</b> (só o responsável pelo contato, quem registrou e o responsável pelo caso).</li>
+    <li>Clique em <span class="botao">Agendar</span>. Se a família ligou agora, o botão se chama <span class="botao">Registrar telefonema</span>.</li>
+  </ol>
+  <figure class="media"><img src="img/06-agenda-novo-contato.png" alt="Formulário de novo contato"><figcaption>Parte de baixo do formulário "Novo contato" (vazio).</figcaption></figure>
+
+  <h2>6.2 Registrar o que aconteceu ou remarcar</h2>
+  <figure><img src="img/06-agenda-falta-registrar.png" alt="Falta registrar"><figcaption>Aba "Falta registrar": contatos cujo horário já passou.</figcaption></figure>
+  <ul>
+    <li><span class="botao">Registrar o que aconteceu</span>: escolha o desfecho (<i>Aconteceu</i>, <i>Família não compareceu</i>, <i>Tentei e não consegui contato</i> ou <i>Cancelado</i>) e preencha <span class="campo">Relato da família</span>, <span class="campo">Observação da equipe</span>, <span class="campo">Acordos</span> e <span class="campo">Próximo contato</span>. Contato encerrado não muda mais.</li>
+    <li><span class="botao">Remarcar</span>: informe a nova data e hora e o <span class="campo">Motivo da mudança</span>. O agendamento anterior fica guardado como "Remarcado".</li>
+  </ul>
+  <div class="caixa atencao"><span class="tit">Relato × observação da equipe</span>
+    <p><b>Relato da família</b> é o que a família disse, atribuído a quem falou. Ele pode ir para a síntese do Bússola.<br><b>Observação da equipe</b> é a leitura técnica. Ela <b>nunca</b> vai para o Bússola e vem desmarcada no relatório impresso.</p>
+    <p>Consulta externa (médico, por exemplo) só pode ser registrada como "a família informou que compareceu".</p>
+  </div>
+
+  <h2>6.3 Relatório de visita e síntese para o Bússola</h2>
+  <figure class="recorte"><img src="img/06-agenda-realizados.png" alt="Realizados e encerrados"><figcaption>Aba "Realizados e encerrados": visita realizada com o botão "Imprimir relatório".</figcaption></figure>
+  <ol class="passos">
+    <li>Na aba <b>Realizados e encerrados</b>, encontre o contato.</li>
+    <li>Para o relatório, clique em <span class="botao">Imprimir relatório</span>, marque <b>Incluir na impressão</b> só nas seções que devem sair (a observação da equipe já vem desmarcada) e imprima. O relatório é um <b>documento restrito</b>: guarde e entregue só a quem precisa.</li>
+    <li>Para o Bússola, clique em <span class="botao">Preparar síntese para o Bússola</span>. Nasce um rascunho para cada criança, que você revisa na tela <b>Lançamentos no Bússola</b> (seção 7).</li>
+  </ol>
+
+  <h2>6.4 Encaminhamentos</h2>
+  <div class="duas">
+    <figure><img src="img/06-agenda-encaminhar.png" alt="Novo encaminhamento"><figcaption>Botão "Encaminhar": novo encaminhamento (vazio).</figcaption></figure>
+    <figure><img src="img/06-agenda-encaminhamentos.png" alt="Aba encaminhamentos"><figcaption>Aba "Encaminhamentos": acompanhar o retorno.</figcaption></figure>
+  </div>
+  <ol class="passos">
+    <li>Clique em <span class="botao">Encaminhar</span>. Preencha <span class="campo">Caso</span> (se houver), <span class="campo">Criança</span>, <span class="campo">Serviço de destino</span> (por exemplo UBS, CRAS, CAPS infantil), <span class="campo">Quem cobra o retorno</span>, <span class="campo">Cobrar retorno até</span> e <span class="campo">Motivo</span>.</li>
+    <li>Clique em <span class="botao">Registrar encaminhamento</span>.</li>
+    <li>Na aba <b>Encaminhamentos</b> (os vencidos aparecem primeiro), responda <b>A família conseguiu atendimento?</b>: <i>Sim, foi atendida</i>, <i>Não conseguiu atendimento</i>, <i>O serviço recebeu o encaminhamento</i>, <i>Ainda não sei: só mudar o prazo ou anotar</i> ou <i>Cancelar encaminhamento</i>. Escreva o retorno e clique em <span class="botao">Atualizar</span>.</li>
+  </ol>
+  <div class="lado">
+    <div class="caixa dica"><span class="tit">No celular</span><p>A Agenda funciona bem no celular para consultar os contatos do dia e registrar o desfecho logo depois da visita. Use só aparelho do Instituto ou o seu com bloqueio de tela, e saia do sistema ao terminar. Não há registro "offline" nesta versão: sem internet, anote o mínimo e registre assim que possível.</p></div>
+    <figure class="cel"><img src="img/06-agenda-celular.png" alt="Agenda no celular"><figcaption>Agenda no celular</figcaption></figure>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="secao" id="s7">
+  <div class="secao-topo"><div class="num">7</div><h1>Lançamentos no Bússola</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/bussola">…lovable.app/bussola</a></div>
+  <p>O lançamento no Bússola Social continua <b>manual</b>. Esta tela ajuda a não esquecer nada e a lançar só o que pode ir para lá. Cada síntese passa por quatro etapas:</p>
+  <div class="fluxo"><span>Rascunho</span><i>→</i><span>Revisada</span><i>→</i><span>Copiada</span><i>→</i><span>Lançamento confirmado</span></div>
+  <ol class="passos">
+    <li><b>Rascunho.</b> Nasce de um contato realizado na Agenda (<span class="botao">Preparar síntese para o Bússola</span>). Já vem com atendido, data, tipo de atendimento, participantes, fato observado, ação e próximo contato. Ajuste o texto e clique em <span class="botao">Salvar rascunho</span>.</li>
+    <li><b>Revisada.</b> Preencha <span class="campo">Campo e nível de acesso no Bússola</span> (em que campo de relato e com qual nível a síntese será lançada) e clique em <span class="botao">Concluir revisão</span>.</li>
+    <li><b>Copiada.</b> Clique em <span class="botao">Copiar texto</span> e cole no Bússola. Se a cópia falhar, selecione o texto e copie à mão.</li>
+    <li><b>Lançamento confirmado.</b> Só <b>depois de ver o registro salvo no Bússola</b>, informe a <span class="campo">Data do lançamento</span> e a <span class="campo">Referência no Bússola</span>. Para isso, clique em <span class="botao">Confirmar lançamento no Bússola</span>, preencha e clique em <span class="botao">Confirmar lançamento</span>. Copiar não confirma.</li>
+  </ol>
+  <figure class="recorte media"><img src="img/07-bussola-confirmados.png" alt="Lançamento confirmado"><figcaption>Aba "Lançamentos confirmados": as quatro etapas aparecem marcadas.</figcaption></figure>
+  <div class="caixa atencao"><span class="tit">O que nunca vai para o Bússola</span><p>A síntese nunca leva a <b>observação técnica da equipe</b> nem o relato de um <b>contato restrito</b>. Cuidado com o campo de observações gerais do Bússola: ele tem visibilidade ampla. A lista oficial de campos e níveis do Bússola na conta do Instituto ainda está pendente de envio; por enquanto o campo é texto livre.</p></div>
+  <h2>Corrigir uma síntese</h2>
+  <p>Para mudar algo já revisado, use <span class="botao">Corrigir</span>: escreva o <span class="campo">Motivo da correção</span> e clique em <span class="botao">Criar nova versão</span>. A versão anterior fica guardada. Se a anterior já estava lançada, a nova aparece como <b>Retificação</b>, para você corrigir também no Bússola.</p>
+  <p>A aba <b>Falta registrar no Bússola</b> mostra o que ainda não foi confirmado. O mesmo número aparece em Hoje.</p>
+</section>
+
+<!-- 8 -->
+<section class="secao" id="s8">
+  <div class="secao-topo"><div class="num">8</div><h1>Importação do Bússola</h1></div>
+  <div class="abrir"><b>Abrir no sistema:</b> <a href="https://vosz-acompanha.lovable.app/importacao">…lovable.app/importacao</a></div>
+  <p>Serve para trazer para o Vosz Acompanha as famílias e pessoas que já estão no Bússola Social. Você só vai usar quando houver uma nova exportação. O essencial:</p>
+  <ol class="passos">
+    <li>No Bússola, gere os dois relatórios: o <b>arquivo de famílias</b> (abas Famílias e Membros) e a <b>lista de atendidos da organização</b>.</li>
+    <li>Na tela de Importação, escolha os dois arquivos e informe a <span class="campo">Data da exportação</span>.</li>
+    <li>Clique em <span class="botao">Gerar prévia</span>. <b>Nada é gravado</b>: você vê quanto seria criado, atualizado, o que já existe e o que ficaria pendente.</li>
+    <li>Se estiver tudo certo, clique em <span class="botao">Aplicar lote</span>. Repetir o mesmo arquivo não duplica ninguém.</li>
+    <li>Confira a <b>Fila privada de conferência</b> (só o Serviço Social vê) e, depois de resolver cada item, clique em <b>Marcar como conferida</b>.</li>
+  </ol>
+  <figure class="recorte media"><img src="img/08-importacao.png" alt="Importação"><figcaption>Tela de Importação com arquivos de exemplo fictícios já aplicados.</figcaption></figure>
+  <div class="caixa nota"><span class="tit">Bom saber</span>
+    <ul>
+      <li>Os arquivos são lidos no seu navegador e só seguem para o banco as colunas autorizadas. <b>Saúde e textos livres ficam fora</b> e aparecem só como contagem.</li>
+      <li>A importação <b>não</b> cria pedido de vaga, matrícula, bolsa nem contrato. Marcadores de turma são só indícios, a conferir com a Coordenação.</li>
+      <li>Ninguém é unido por nome. Ligações que não fecham viram pendência na fila.</li>
+      <li>As correções que você já fez em "Dados conhecidos" ficam preservadas; o valor novo do Bússola aparece ao lado para conferência.</li>
+      <li>Em <b>Lotes aplicados</b>, <b>Ver relatório</b> mostra as contagens. <b>Reverter lote</b> desfaz um lote inteiro: use só se tiver certeza e depois de conversar com o administrador.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="secao" id="s9">
+  <div class="secao-topo"><div class="num">9</div><h1>Novo fluxo dos documentos de matrícula</h1></div>
+  <div class="caixa implantacao"><span class="tit">Em implantação · telas na próxima versão do tutorial</span>
+    <p>Esta parte do sistema <b>ainda está em construção</b>. Por isso esta seção não traz prints: explica o fluxo de trabalho a partir do <b>Manual dos Documentos de Matrícula (MAN-01)</b> e do kit de modelos <b>VZ-01 a VZ-12</b>. Quando as telas ficarem prontas, este tutorial ganha uma nova versão com o passo a passo ilustrado. Até lá, siga o MAN-01 e consulte a Coordenação.</p>
+    <p>Os modelos estão na versão 1.0 (dez/2026). O parecer VZ-00 recomenda a validação por advogado inscrito na OAB antes do uso oficial.</p>
+  </div>
+
+  <h2 id="s9-regras">9.1 As cinco regras de ouro <span class="ref" style="font-family:'PT Sans';font-size:10pt">(MAN-01, seção 1)</span></h2>
+  <ol class="passos">
+    <li><b>O contraturno é gratuito.</b> Nenhuma família paga para participar. Doação espontânea pode ser aceita, mas nunca garante vaga nem muda a posição na fila.</li>
+    <li><b>Matrícula é semestral; gratuidade e análise socioeconômica são anuais.</b> No 2º semestre, o contrato novo só cita o termo de gratuidade que ainda está valendo.</li>
+    <li><b>Quem assina é o responsável legal conferido</b>: mãe, pai, tutor ou guardião com documento. O contato de emergência não assina e não retira a criança por ser contato de emergência.</li>
+    <li><b>Informação sensível não vai para o contrato.</b> Pontuação do IVAV, relato social e dados de saúde ficam em registro restrito. Só a Ficha de Saúde (VZ-09) traz saúde, e ela é de acesso restrito.</li>
+    <li><b>Gerar, assinar e entregar a via são etapas diferentes.</b> Só marque "assinado" com a assinatura feita, e só marque "via entregue" quando a família recebeu a cópia.</li>
+  </ol>
+
+  <h2 id="s9-docs">9.2 Os documentos VZ e quem assina <span class="ref" style="font-family:'PT Sans';font-size:10pt">(MAN-01, seções 2 e 4)</span></h2>
+  <table>
+    <thead><tr><th style="width:15mm">Código</th><th>Documento</th><th>Quando</th><th>Quem assina</th><th style="width:24mm">Validade</th></tr></thead>
+    <tr><td class="cod">VZ-01</td><td>Regulamento e Manual da Família</td><td>Matrícula inicial e quando houver nova versão</td><td>Responsável legal (recibo)</td><td>Até nova versão</td></tr>
+    <tr><td class="cod">VZ-02</td><td>Contrato de Matrícula</td><td>Todo semestre, para cada criança</td><td>Responsável legal e representante do Instituto</td><td>Semestre</td></tr>
+    <tr><td class="cod">VZ-03</td><td>Termo de Compromisso e Engajamento Familiar</td><td>Junto com cada contrato</td><td>Responsável legal e representante do Instituto</td><td>Semestre</td></tr>
+    <tr><td class="cod">VZ-04</td><td>Termo de Concessão de Gratuidade Integral</td><td>Uma vez por ano, após a análise</td><td>Responsável legal e representante do Instituto</td><td>12 meses</td></tr>
+    <tr class="bloq"><td class="cod">VZ-05</td><td>Participação com Contribuição</td><td><b>Bloqueado</b>: só com liberação expressa da Diretoria</td><td>Responsável financeiro e Instituto</td><td>12 meses</td></tr>
+    <tr><td class="cod">VZ-06</td><td>Autorização de Retirada e Regras de Saída</td><td>Matrícula e sempre que mudar</td><td>Responsável legal; o Instituto assina o recebimento</td><td>Até ser substituído</td></tr>
+    <tr><td class="cod">VZ-07</td><td>Uso de Imagem e Voz (facultativo)</td><td>Matrícula</td><td>Responsável legal</td><td>Enquanto participar + 5 anos para material já produzido, salvo revogação</td></tr>
+    <tr><td class="cod">VZ-08</td><td>Aviso de Privacidade e Consentimentos (LGPD)</td><td>Matrícula</td><td>Responsável legal</td><td>Até revogação</td></tr>
+    <tr><td class="cod">VZ-09</td><td>Ficha de Saúde, Atividade Física e Emergência (<b>restrita</b>)</td><td>Matrícula, revisão todo semestre e quando mudar</td><td>Responsável legal</td><td>Revisar todo semestre</td></tr>
+    <tr><td class="cod">VZ-10</td><td>Autorização para Atividade Externa</td><td>Cada passeio ou evento, com antecedência</td><td>Responsável legal</td><td>Só aquela atividade</td></tr>
+    <tr><td class="cod">VZ-11</td><td>Comunicado de Decisão sobre Vaga</td><td>Depois da reunião de vagas</td><td>Serviço Social ou Coordenação; a família dá ciência</td><td>—</td></tr>
+    <tr><td class="cod">VZ-12</td><td>Notificação à Família</td><td>Etapas de acompanhamento</td><td>Instituto; a família assina o recebimento</td><td>—</td></tr>
+  </table>
+  <div class="caixa atencao"><span class="tit">VZ-09 é restrito</span><p>A Ficha de Saúde fica em <b>pasta (ou área) restrita, separada</b> dos outros documentos. Professores recebem apenas o que precisam saber (por exemplo, a alergia), nunca a ficha inteira. Remédio só com receita e autorização escrita do responsável. O contato de emergência serve para avisos; para buscar a criança, a pessoa precisa estar no VZ-06.</p></div>
+
+  <h2 id="s9-fluxos">9.3 Fluxos do dia a dia (A a H) <span class="ref" style="font-family:'PT Sans';font-size:10pt">(MAN-01, seção 3)</span></h2>
+  <table>
+    <thead><tr><th style="width:38mm">Fluxo</th><th>O que fazer</th><th style="width:30mm">Documentos</th></tr></thead>
+    <tr><td><b>A. Família nova pedindo vaga</b></td><td>Registrar o pedido de cada criança; fazer a entrevista (uma por família) e, se for o caso, a visita; levar à reunião de vagas; comunicar a decisão (aprovada, lista de espera com a posição, ou não aprovada com motivo claro e respeitoso) e o prazo de 10 dias para pedir revisão; se aprovada, agendar a matrícula e enviar a lista de documentos (VZ-01, item 3).</td><td>VZ-11</td></tr>
+    <tr><td><b>B. Matrícula inicial</b></td><td>Conferir documentos originais do responsável e da criança (e o termo de guarda ou tutela, se o responsável não for pai ou mãe); explicar cada documento à família, sem pressa; gerar e assinar o pacote completo.</td><td>VZ-01, 04, 02, 03, 06, 07, 08, 09</td></tr>
+    <tr><td><b>C. Continuidade no semestre seguinte</b></td><td>Verificar a frequência (meta de 75% ao mês) e se há plano de acompanhamento; confirmar se dados, autorizados e saúde mudaram; conferir se o VZ-04 vale para todo o semestre (se vencer no meio, agendar a nova análise antes).</td><td>VZ-02 e VZ-03; VZ-06 e VZ-09 se mudou</td></tr>
+    <tr><td><b>D. Renovação anual</b></td><td>Avisar a família 30 dias antes do vencimento do VZ-04; refazer a entrevista; se o perfil continua, novo VZ-04; se mudou, manter a criança até o fim do semestre e levar à Coordenação.</td><td>VZ-04</td></tr>
+    <tr><td><b>E. Irmão pedindo vaga</b></td><td>Pedido próprio para a nova criança, aproveitando a entrevista válida da família (veja a seção 4.7). Cada criança tem contrato, termos e histórico próprios.</td><td>VZ-06, 07 e 09 por criança</td></tr>
+    <tr><td><b>F. Mudanças durante o ano</b></td><td>Nova pessoa para buscar ou exclusão: novo VZ-06 e avisar a turma. Decisão judicial: pedir cópia, pasta restrita, atualizar VZ-06 e avisar a Coordenação no mesmo dia. Saúde: atualizar VZ-09 e avisar a equipe. Renda, endereço ou composição: registrar e avaliar se antecipa a análise. Imagem: registrar por escrito; se for revogação, avisar a comunicação para retirar publicações em até 30 dias. Troca de responsável legal: conferir a guarda e emitir novo contrato e termos.</td><td>VZ-06, VZ-07, VZ-09, VZ-02, VZ-03</td></tr>
+    <tr><td><b>G. Faltas, atrasos e convivência</b></td><td>3 faltas seguidas sem aviso: contatar a família no mesmo dia. Abaixo de 75% no mês: conversa. Dois meses seguidos: plano de acompanhamento com metas e prazo. Plano descumprido sem justificativa: proposta de desligamento à Coordenação (5 dias úteis para manifestação). Atraso na retirada: ligar para todos os autorizados; a criança fica com a equipe. Convivência: medidas graduais.</td><td>VZ-12</td></tr>
+    <tr><td><b>H. Desligamento</b></td><td>Só depois das etapas anteriores, salvo risco imediato. VZ-12 com a proposta e 5 dias úteis para a família; decisão conjunta da Coordenação e do Serviço Social, por escrito, com motivos; a família pode pedir revisão à Diretoria em até 5 dias úteis; encaminhar à rede (CRAS, CREAS, UBS, CAPSij) e registrar. Deficiência ou necessidade de apoio nunca é motivo de desligamento por si só.</td><td>VZ-12</td></tr>
+  </table>
+  <div class="caixa dica"><span class="tit">Faltas podem ser sinal de dificuldade</span><p>Antes de pensar em desligamento, procure entender o que está acontecendo com a família e ofereça apoio (MAN-01, fluxo G).</p></div>
+
+  <h2 id="s9-pacotes">9.4 Pacote de documentos por situação</h2>
+  <p>No novo fluxo, o sistema vai reunir os documentos de cada situação em um <b>pacote</b>, gerado como <b>um único PDF</b>, na ordem abaixo.</p>
+  <h3>Matrícula inicial <span class="ref">(MAN-01, fluxo B)</span></h3>
+  <div class="fluxo"><span>VZ-01 recibo</span><i>→</i><span>VZ-04</span><i>→</i><span>VZ-02</span><i>→</i><span>VZ-03</span><i>→</i><span>VZ-06</span><i>→</i><span>VZ-07</span><i>→</i><span>VZ-08</span><i>→</i><span>VZ-09</span></div>
+  <table>
+    <thead><tr><th style="width:44mm">Situação</th><th>O que entra no pacote</th></tr></thead>
+    <tr><td><b>Matrícula inicial</b></td><td>Os oito documentos acima, nessa ordem. No VZ-02, a cláusula 6.3 marca "Gratuidade integral" e cita o número, a data e a validade do VZ-04.</td></tr>
+    <tr><td><b>Continuidade</b> (semestre seguinte)</td><td>Novo <b>VZ-02</b> e novo <b>VZ-03</b>, citando o VZ-04 que ainda está valendo. <b>VZ-06</b> e <b>VZ-09</b> só se algo mudou.</td></tr>
+    <tr><td><b>Renovação anual</b></td><td>Novo <b>VZ-04</b>, com nova vigência de 12 meses, depois da nova análise socioeconômica.</td></tr>
+    <tr><td><b>Avulsos</b></td><td><b>VZ-10</b> para cada atividade externa (pode ser gerado em lote para a turma); <b>VZ-11</b> depois da reunião de vagas; <b>VZ-12</b> nas etapas de acompanhamento.</td></tr>
+    <tr class="bloq"><td><b>VZ-05</b></td><td><b>Bloqueado.</b> Não usar até a Diretoria liberar. Cobrar dentro do contraturno pode prejudicar a inscrição do Vosz nos conselhos e as parcerias.</td></tr>
+  </table>
+
+  <h2 id="s9-passos">9.5 Passo a passo: do dado completo à via entregue</h2>
+  <p>É assim que o trabalho vai funcionar quando as telas estiverem prontas. O ponto central: <strong>tudo o que vai no documento precisa estar completo e conferido no sistema ANTES de gerar o pacote</strong>.</p>
+
+  <div class="etapa"><div class="e">1</div><div>
+    <h3>Completar no sistema os dados que faltam</h3>
+    <p>Com os documentos originais na mão, complete e confira:</p>
+    <ul class="check">
+      <li><b>Responsável legal</b>: nome completo, CPF e RG.</li>
+      <li><b>Vínculo</b> com a criança e, se não for pai nem mãe, o <b>documento de guarda ou tutela</b>. Sem ele, consulte a Coordenação antes de seguir.</li>
+      <li><b>Criança</b>: escola, ano e turno escolar.</li>
+      <li><b>Autorizados para retirada</b> (VZ-06): nome completo, documento, telefone e vínculo de cada um. Todos com <b>18 anos ou mais</b>.</li>
+    </ul>
+  </div></div>
+
+  <div class="etapa"><div class="e">2</div><div>
+    <h3>Registrar com a família as escolhas</h3>
+    <p>Converse com a família e registre no sistema, item por item, <b>antes</b> de gerar o pacote:</p>
+    <ul class="check">
+      <li><b>VZ-07 Imagem e voz</b>: "autorizo" ou "não autorizo" em cada linha (registro interno, redes sociais, captação de recursos, vídeo institucional e imprensa, voz). É facultativo e não muda nada na vaga.</li>
+      <li><b>VZ-08 LGPD</b>: itens <b>a</b> (saúde), <b>b</b> (indicadores) e <b>c</b> (benefícios de parceiros). b e c são opcionais; se a família recusar o item a, avise a Coordenação.</li>
+      <li><b>VZ-06 Saída desacompanhada</b>: sim ou não (só a partir da idade mínima, ainda pendente de definição; proposta: 12 anos).</li>
+      <li><b>VZ-09 Ficha de saúde</b>: preencha junto com a família, lendo as perguntas em voz alta se for preciso. Se houver "sim" no questionário de atividade física, peça atestado ou orientação médica.</li>
+    </ul>
+    <p>Leia com a família a <b>cláusula 3 do contrato</b> (identidade cristã, devocionais e oração). A vaga não depende da religião da família.</p>
+  </div></div>
+
+  <div class="etapa"><div class="e">3</div><div>
+    <h3>Gerar o pacote</h3>
+    <p>O sistema gera <b>um PDF único</b> com todos os documentos da situação, na ordem certa. O texto é idêntico ao dos modelos VZ aprovados. Confira nomes, números e datas antes de seguir.</p>
+  </div></div>
+
+  <div class="etapa"><div class="e">4</div><div>
+    <h3>Baixar o PDF</h3>
+    <p>Baixe o arquivo para o computador do Instituto. Não envie o PDF por WhatsApp pessoal nem por e-mail pessoal.</p>
+  </div></div>
+
+  <div class="etapa"><div class="e">5</div><div>
+    <h3>Enviar para assinatura eletrônica</h3>
+    <ol>
+      <li>Suba o PDF na <b>plataforma de assinatura eletrônica adotada pelo Instituto</b>.</li>
+      <li>Indique como signatários o <b>responsável legal conferido</b> e o <b>representante do Instituto</b> indicado pela Diretoria (necessário em VZ-02, VZ-03 e VZ-04; no VZ-06 o Instituto assina o recebimento).</li>
+      <li>Envie e acompanhe até todas as assinaturas estarem concluídas. Se o responsável tiver dificuldade de leitura, leia o documento em voz alta antes, explique com calma e registre que a leitura foi feita.</li>
+    </ol>
+  </div></div>
+
+  <div class="etapa"><div class="e">6</div><div>
+    <h3>Marcar no sistema: "assinado" e "via entregue"</h3>
+    <ul>
+      <li>Marque <b>"assinado"</b> só quando a plataforma mostrar todas as assinaturas concluídas.</li>
+      <li>Marque <b>"via entregue"</b> só quando a família tiver recebido a cópia do documento assinado.</li>
+      <li>Quando o sistema permitir, <b>anexe o PDF assinado</b> ao registro da criança.</li>
+    </ul>
+  </div></div>
+
+  <div class="caixa nota"><span class="tit">Arquivo e conferência mensal (MAN-01, seção 6)</span>
+    <ul class="check">
+      <li>Um registro por criança, com os documentos do semestre em ordem: VZ-02, VZ-03, VZ-04, VZ-06, VZ-07, VZ-08.</li>
+      <li>VZ-09 e qualquer documento de saúde ou judicial em área restrita separada.</li>
+      <li>Cada nova emissão gera nova versão. Nunca altere um documento já assinado.</li>
+      <li>Todo mês: termos de gratuidade a vencer, fichas de saúde desatualizadas, contratos sem assinatura e vias não entregues.</li>
+    </ul>
+  </div>
+
+  <h3>Situações especiais <span class="ref">(MAN-01, seção 5)</span></h3>
+  <table>
+    <thead><tr><th style="width:50mm">Situação</th><th>Como agir</th></tr></thead>
+    <tr><td>Suspeita de violência contra a criança</td><td>Comunicar a Coordenação imediatamente. O Instituto tem o dever legal de comunicar o Conselho Tutelar. Não investigue nem confronte a família; registre o que viu ou ouviu, com as palavras da criança.</td></tr>
+    <tr><td>Família questiona os devocionais</td><td>Ouça com respeito e explique a cláusula 3 do contrato. Se a dúvida persistir, encaminhe para conversa com a Coordenação Pedagógica.</td></tr>
+    <tr><td>Criança com deficiência ou necessidade de apoio</td><td>Registre no VZ-09 e combine as adaptações com a Coordenação. Nunca negue vaga por esse motivo.</td></tr>
+    <tr><td>Família pede cópia de documento</td><td>Entregue cópia do que ela assinou. Relato social e pontuação não são entregues como cópia de contrato; pedidos de acesso a esses dados seguem o canal de privacidade.</td></tr>
+  </table>
+
+  <h2 id="s9-pend">9.6 Pendências da Diretoria <span class="ref" style="font-family:'PT Sans';font-size:10pt">(MAN-01, seção 7)</span></h2>
+  <p>Estas definições ainda estão abertas e afetam o seu trabalho:</p>
+  <ul class="check">
+    <li><b>Signatário do Instituto</b>: quem assina pelo Instituto (nome e cargo) e se haverá procuração.</li>
+    <li><b>E-mail do canal de privacidade</b> que vai no VZ-08.</li>
+    <li><b>VZ-05</b>: liberação ou não (bolsa parcial ou contribuição).</li>
+    <li><b>VZ-11</b>: se o comunicado será entregue em papel ou só registrado no sistema.</li>
+    <li><b>Idade mínima para saída desacompanhada</b> (proposta: 12 anos).</li>
+  </ul>
+  <p>Até essas definições, use os modelos com os campos em branco e consulte a Coordenação antes de qualquer uso do VZ-05.</p>
+</section>
+
+<!-- 10 -->
+<section class="secao" id="s10">
+  <div class="secao-topo"><div class="num">10</div><h1>Privacidade e quem procurar</h1></div>
+  <h2>Boas práticas de privacidade</h2>
+  <ul class="check">
+    <li><b>O que não vai no contrato nem nos termos:</b> pontuação do IVAV, relato social e informação de saúde. Saúde só no VZ-09, que é restrito.</li>
+    <li><b>Não use WhatsApp pessoal nem e-mail pessoal</b> para enviar dados, documentos ou fotos das famílias. Use os canais oficiais do Instituto.</li>
+    <li><b>Mensagem de WhatsApp de pessoa não cadastrada não autoriza retirada.</b> A exceção exige confirmação do responsável legal pelo canal oficial e documento com foto de quem vai buscar.</li>
+    <li>Não envie relato social a quem não precisa dele. Professores recebem só a orientação e o que precisam saber (por exemplo, uma alergia).</li>
+    <li>Use <b>Restrito</b> em contatos e contribuições quando o conteúdo for delicado. A <b>observação da equipe</b> nunca vai para o Bússola.</li>
+    <li>Relatório de visita impresso é documento restrito: não deixe sobre a mesa, guarde e descarte com cuidado.</li>
+    <li>Ao registrar, descreva <b>fatos, não rótulos</b>: "faltou nos dias 3, 4 e 5 sem aviso", e não "família desinteressada".</li>
+    <li>Pedidos da família sobre os próprios dados (ver, corrigir, apagar) devem ser registrados e encaminhados ao <b>canal de privacidade</b>.</li>
+    <li>Não compartilhe sua senha. Saia do sistema em computador compartilhado e bloqueie a tela ao se afastar.</li>
+    <li>Na publicação de imagens, só o primeiro nome da criança e nunca situações que a exponham. Passe à comunicação a lista de crianças sem autorização ou com autorização parcial.</li>
+  </ul>
+  <h2>Quem procurar em caso de dúvida</h2>
+  <table class="contatos">
+    <thead><tr><th>Assunto</th><th>Quem procurar</th></tr></thead>
+    <tr><td>Senha, convite, acesso inativo, erro no sistema, falha de aviso por e-mail</td><td><b>Administrador técnico</b> do Vosz Acompanha</td></tr>
+    <tr><td>Uso dos documentos, dúvidas que o MAN-01 não resolve, perfil que mudou na renovação, família que recusa o item a do VZ-08, responsável sem documento de guarda</td><td><b>Coordenação</b></td></tr>
+    <tr><td>Questões jurídicas, signatário, VZ-05, revisão de desligamento</td><td><b>Diretoria</b></td></tr>
+    <tr><td>Suspeita de violência contra a criança</td><td><b>Coordenação, imediatamente</b> (o Instituto comunica o Conselho Tutelar)</td></tr>
+    <tr><td>Pedidos da família sobre os próprios dados</td><td><b>Canal de privacidade</b> (e-mail ainda a ser definido pela Diretoria)</td></tr>
+    <tr><td>Termos e regras do sistema</td><td>Tela <a href="https://vosz-acompanha.lovable.app/ajuda">Ajuda</a>, o link "Saiba mais" e o "?" de cada campo</td></tr>
+  </table>
+  <div class="caixa dica" style="margin-top:8mm"><span class="tit">Este tutorial vai crescer</span><p>Quando as telas dos documentos de matrícula ficarem prontas, sai uma nova versão com prints e o passo a passo ilustrado da seção 9. Se algo aqui não bater com o que você vê no sistema, avise o administrador para corrigirmos.</p></div>
+</section>
+
+</body>
+</html>
