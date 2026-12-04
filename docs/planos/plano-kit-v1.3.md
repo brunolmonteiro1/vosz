@@ -75,7 +75,7 @@ As recomendações abaixo são o que eu faria se nada for dito.
 
 | # | Pergunta | Onde aparece | Recomendação |
 |---|---|---|---|
-| D1 | O sistema vai controlar frequência (chamada diária)? Sem isso, as regras de 75%, 3 faltas e 48h ficam só no papel. | VZ-01 §5, VZ-02 cl. 7 | Sim, como entrega própria depois do Bloco 4. Até lá, o professor registra faltas relevantes no "Percebi algo hoje". |
+| D1 (decidido: não, fica no Bússola) | O sistema vai controlar frequência (chamada diária)? Sem isso, as regras de 75%, 3 faltas e 48h ficam só no papel. | VZ-01 §5, VZ-02 cl. 7 | Sim, como entrega própria depois do Bloco 4. Até lá, o professor registra faltas relevantes no "Percebi algo hoje". |
 | D2 | O que da saúde o professor vê? | MAN-01 §4: "Professores recebem apenas o que precisam saber (por exemplo, a alergia)" | Alergias, restrições alimentares, remédio de uso contínuo e contato de emergência. O resto fica com Coordenação e Serviço Social. |
 | D3 | Secretaria e equipe de comunicação viram papéis no sistema? | MAN-01 é "Serviço Social e Secretaria"; VZ-07 lista para a comunicação | Por ora não. A Secretaria entra quando houver uma pessoa nessa função. |
 | D4 | O VZ-01 §3 cita "residência no Cambuci e regiões próximas" e "participação da família" como prioridade, mas a fórmula do VZ-16 não tem esses itens. | VZ-01 §3 × VZ-16 §3 | Ajustar o VZ-01 para remeter ao edital, ou usar só como critério de desempate da Diretoria. |
@@ -113,12 +113,39 @@ A Bruna não escolhe documento por documento na entrevista. A entrevista serve p
 
 **Nunca vão para a família:** VZ-13 é publicado, não assinado; VZ-16 e MAN-01 são internos.
 
-## 5. Ordem proposta
+## 5. Documentos avulsos: quando, quem e onde
+
+Todos seguem o mesmo ciclo dos documentos do pacote: **gerar PDF → baixar → plataforma de assinatura → subir o PDF assinado → via entregue**. Cada criança tem uma aba "Documentos" no perfil com tudo o que foi gerado, e a tela Hoje mostra o que está pendente de assinatura.
+
+| Documento | O que dispara | Quem gera | Onde no sistema | Regra |
+|---|---|---|---|---|
+| VZ-10 Atividade Externa | A Coordenação cadastra uma atividade (data, local, horários, transporte, educadores, custo, o que levar) e escolhe as turmas ou crianças | Sistema gera um VZ-10 por criança, com a parte 1 preenchida; Serviço Social ou Coordenação envia | Nova tela "Atividades externas", dentro da Agenda | No dia, a lista mostra quem está autorizado. Criança sem autorização assinada não sai. O professor vê só "autorizado / não autorizado". |
+| VZ-18 Viagem Nacional | Mesma atividade, marcada como "fora da comarca de São Paulo" | Sistema troca o VZ-10 pelo VZ-18 | Mesma tela | Só fica "autorizado" com o PDF assinado com firma reconhecida. |
+| VZ-17 Medicamento | A família informa um remédio para tomar no Instituto | Serviço Social ou Coordenação, a partir da ficha de saúde | Perfil da criança → Saúde → "Novo medicamento" (com upload da receita) | Depois de assinado, o remédio aparece no "Remédios de hoje" de quem administra, que registra cada dose (hora, dose, quem deu). |
+| VZ-11 Comunicado de Decisão | Fechamento da classificação do edital | Serviço Social | Tela Ofertas, por pedido de vaga | Abre o prazo de 10 dias para revisão. |
+| VZ-12 Notificação | Etapa de um fluxo: frequência, conduta (VZ-14), descumprimento de compromisso da bolsa | Serviço Social ou Coordenação | Botão "Notificar família" no caso, na ocorrência ou no acompanhamento da bolsa | Registra motivo, fatos e medida; abre prazo de 5 dias úteis quando for proposta de suspensão, restrição ou desligamento. |
+| VZ-15 Registro de Ocorrência | Conduta da criança ou de adulto da família | Quem presenciou, no mesmo dia | Formulário no sistema (Ocorrências → Conduta); o PDF é só para arquivo | Coordenação e Serviço Social classificam em até 2 dias úteis. |
+| VZ-19 Decisão sobre Medida | Fim do prazo de manifestação do VZ-12 | Coordenação e Serviço Social; Diretoria confirma desligamento | No mesmo caso ou ocorrência | Abre prazo de 5 dias úteis para revisão. A não renovação da bolsa encerra o VZ-04 no fim do semestre em curso. |
+
+## 6. Decisões recebidas em 04/12/2026
+
+- **Frequência:** já é controlada no Bússola Social. O Vosz Acompanha **não** terá chamada. Quando a frequência ficar abaixo de 75% ou houver 3 faltas seguidas, o Serviço Social abre o acompanhamento manualmente (e o VZ-12, se for o caso). A importação do Bússola hoje não traz frequência; se um dia trouxer, os alertas podem ser automáticos.
+- **Saúde:** o professor vê só alergias, restrições alimentares, remédio de uso contínuo e contatos de emergência. A ficha completa (VZ-09) e o VZ-17 ficam com Coordenação e Serviço Social.
+- **VZ-01 §3:** ajustar o texto do documento para seguir os critérios do VZ-16 (texto proposto abaixo).
+- D5 (não renovação encerra o VZ-04 no fim do semestre) e D7 (proposta de contribuição pela conversa do VZ-16 §8 e depois VZ-05): seguem a recomendação, salvo nova orientação.
+
+Texto proposto para o VZ-01 §3, "Critérios de prioridade" (substitui o parágrafo inteiro):
+
+> A classificação considera a renda por pessoa, a alimentação, a moradia e o território, a carga de cuidado (por exemplo, pessoa com deficiência, idoso, gestante ou outros dependentes), o trabalho, a saúde, o acesso a direitos e a rede de apoio da família. Recebem pontuação adicional as famílias com responsável único, com peso maior para as chefiadas por mãe solo, e as crianças com irmão já matriculado. Os critérios e o número de bolsas constam do Edital de Bolsas Integrais de cada período.
+
+Saem do texto: "residência no Cambuci e regiões próximas", "participação da família nas atividades do Instituto" e "peso das despesas essenciais na renda", que não estão no IVAV nem nos bônus.
+
+## 7. Ordem proposta
 
 1. Bloco 7 (playbook, tutorial, deck) e Bloco 8 (simulação): não gastam crédito.
 2. Bloco 1 e Bloco 3: pequenos, destravam o resto.
 3. Bloco 2: edital e classificação.
 4. Bloco 4: documentos e matrícula.
-5. Blocos 5 e 6, e frequência se D1 for "sim".
+5. Blocos 5 e 6.
 
 Paro e mostro o resultado ao fim de cada bloco.
