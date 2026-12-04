@@ -1,47 +1,65 @@
-# Documentos de matrícula (kit VZ)
+# Documentos de matrícula (kit VZ v1.4)
 
-Kit v1.3 enviado pelo Instituto em 04/12/2026 ("Kit Vosz v1.3 - Sistema (Word e PDF)"). Substitui o kit v1.1, que foi removido. O parecer jurídico (VZ-00) não faz parte do kit.
-Todos os rodapés dizem "Modelo v1.3 · dez/2026".
+Kit v1.4 e pacote "Fluxo de Atendimento v1.4", enviados pelo Instituto em 04/12/2026. Substituem o kit v1.3, que foi removido. O parecer jurídico (VZ-00) não faz parte do kit.
 São a referência de texto para a geração de PDF no Vosz Acompanha. O texto gerado deve ser idêntico ao destes arquivos.
 
-**Uso interno:** o VZ-16 (Política Interna de Bolsas e Contribuição) e o MAN-01 (manual do Serviço Social) não podem aparecer para famílias nem para professores. O VZ-16 só é visto por Diretoria, Coordenação e Serviço Social.
+## Pastas
 
-## O que mudou em relação ao v1.1
+| Pasta | Conteúdo | Quem vê |
+|---|---|---|
+| 0 Caderno da Familia | **CAD-01 Caderno da Família**: documento único da matrícula inicial, com uma assinatura (modelo na versão bolsa integral) | Família |
+| 1 Familia - Assinar na matricula | VZ-02 a VZ-09, os textos que entram na Parte 2 do Caderno | Família |
+| 2 Familia - Ler e levar para casa | VZ-01 Regulamento, VZ-13 Edital, VZ-14 Regimento | Família |
+| 3 Familia - Quando acontecer | Avulsos: VZ-10, VZ-11, VZ-12, VZ-17, VZ-18, VZ-19 | Família, quando houver |
+| 4 Interno - Equipe | MAN-01 Manual do Serviço Social, ROT-01 Roteiro da Conversa de Matrícula, VZ-15 Registro de Ocorrência, VZ-16 Política Interna | **Só a equipe interna** |
+| 5 Fluxo de atendimento | `fluxo-atendimento.md` (especificação de como o sistema monta o Caderno) e `d_fluxo.png` (diagrama das 5 etapas) | Equipe e sistema |
 
-- O VZ-13 passou a ser **Edital de Bolsas Integrais do Contraturno**: só oferece bolsas integrais. A contribuição saiu do edital.
-- Novo **VZ-16 Política Interna de Bolsas e Contribuição** (uso interno): tabela de modalidades, bônus de classificação, quando propor contribuição e perda da bolsa.
-- O VZ-04 (Bolsa Integral) agora traz **compromissos**: assiduidade; respeito às regras, ao coletivo e à equipe; participação dos responsáveis e da criança em reuniões e eventos, com pelo menos 2 participações dos responsáveis por semestre.
-- Novo **VZ-14 Regimento de Convivência e Medidas** e **VZ-15 Registro de Ocorrência** (restrito).
-- Novo **VZ-17 Autorização para Administração de Medicamento** (restrito, uma por remédio, com receita e registro de doses).
-- Novo **VZ-18 Autorização de Viagem Nacional** (firma reconhecida).
-- Novo **VZ-19 Decisão sobre Medida** (restrito): suspensão, restrição de acesso, não renovação da bolsa ou desligamento, por escrito e com motivos.
-- O VZ-13 agora é assinado por "Diretor" (antes "Diretor-Presidente").
+**Uso interno:** VZ-16, ROT-01 e MAN-01 nunca aparecem para famílias nem para professores. O VZ-16 é só de Diretoria, Coordenação e Serviço Social. O VZ-13 é publicado, não assinado.
 
-## Documentos
+## Fluxo da matrícula inicial (5 etapas)
 
-| Código | Documento | Quando | Quem assina | Validade |
-|---|---|---|---|---|
-| VZ-01 | Regulamento e Manual da Família (recibo) | Matrícula inicial e nova versão | Responsável (recibo) | Até nova versão |
-| VZ-02 | Contrato de Matrícula | Todo semestre | Responsável e Instituto | Semestre |
-| VZ-03 | Termo de Engajamento Familiar | Junto com o contrato | Responsável e Instituto | Semestre |
-| VZ-04 | Bolsa Integral (com compromissos) | Uma vez por ano, após a análise | Responsável e Instituto | 12 meses |
-| VZ-05 | Bolsa Parcial ou Contribuição Integral | Uma vez por ano, após a análise, só se houver proposta pela VZ-16 | Responsável financeiro e Instituto | 12 meses |
-| VZ-06 | Retirada e Saída | Matrícula e sempre que mudar | Responsável legal | Até ser alterado |
-| VZ-07 | Imagem e Voz (facultativo) | Matrícula | Responsável legal | Até revogação |
-| VZ-08 | Aviso de Privacidade (LGPD) | Matrícula | Responsável legal | Até revogação |
-| VZ-09 | Ficha de Saúde (restrita) | Matrícula e sempre que mudar | Responsável legal | Revisar todo semestre |
-| VZ-10 | Atividade Externa | Cada passeio ou evento | Responsável legal | Só aquele evento |
-| VZ-11 | Comunicado de Decisão | Depois da reunião de vagas | Instituto (família dá ciência) | — |
-| VZ-12 | Notificação à Família | Etapas de acompanhamento | Instituto (família dá recibo) | — |
-| VZ-13 | Edital de Bolsas Integrais | A cada período de inscrição | Diretor | Período do edital |
-| VZ-14 | Regimento de Convivência e Medidas | Matrícula (recibo) | Responsável (recibo) | Até nova versão |
-| VZ-15 | Registro de Ocorrência (restrito) | No mesmo dia da ocorrência | Quem presenciou; Coordenação classifica | — |
-| VZ-16 | Política Interna de Bolsas e Contribuição (não publicar) | Consulta interna | Diretoria | Até nova versão |
-| VZ-17 | Administração de Medicamento (restrita) | Quando a criança precisar tomar remédio no Instituto | Responsável legal | Período da receita |
-| VZ-18 | Viagem Nacional | Atividade fora da cidade de São Paulo | Responsável legal, com firma reconhecida | Só aquela viagem |
-| VZ-19 | Decisão sobre Medida (restrita) | Suspensão, restrição, não renovação da bolsa ou desligamento | Coordenação, Serviço Social e, se for o caso, Diretoria | — |
+![Fluxo de atendimento](5%20Fluxo%20de%20atendimento/d_fluxo.png)
 
-Ordem do pacote de matrícula inicial (MAN-01, fluxo B): VZ-01 → VZ-04 (ou VZ-05, se houve proposta de contribuição pela VZ-16) → VZ-02 → VZ-03 → VZ-06 → VZ-07 → VZ-08 → VZ-09.
+1. **Antes (sistema):** a Bruna confere o cadastro e escolhe a situação. O sistema gera o Caderno na versão para leitura (marca d'água "PARA LEITURA · NÃO ASSINAR"), enviado à família 2 ou 3 dias antes.
+2. **Conversa (cerca de 20 min):** a Bruna segue o ROT-01 com a família, usando o Caderno.
+3. **Escolhas (cerca de 10 min):** retirada (VZ-06), imagem (VZ-07), privacidade (VZ-08) e saúde (VZ-09) registradas no sistema.
+4. **Assinatura (cerca de 5 min):** o sistema gera a versão final; download, plataforma de assinatura e assinatura do responsável legal.
+5. **Via (mesmo dia):** o Instituto assina, a Bruna sobe o PDF assinado e marca emitido, assinado e via entregue.
+
+A Bruna escolhe só a **situação**; o sistema monta o conteúdo:
+
+| Situação | Documento | Conteúdo |
+|---|---|---|
+| Matrícula inicial | CAD-01 | Abertura + Parte 1 (VZ-01, VZ-14) + Parte 2 (VZ-02, VZ-03, VZ-04 **ou** VZ-05, VZ-06, VZ-07, VZ-08, VZ-09) + Parte 3 (assinaturas) |
+| Rematrícula do semestre | Pacote curto | VZ-02 + VZ-03 (+ VZ-06 e VZ-09 se mudaram; + VZ-04/05 se vencer no semestre) |
+| Renovação anual | Pacote de renovação | VZ-02 + VZ-03 + VZ-04/05 + VZ-06 + VZ-09 |
+| Avulsos | Documento próprio | VZ-10, VZ-11, VZ-12, VZ-17, VZ-18, VZ-19 |
+
+Pontuação do IVAV (Índice de Vulnerabilidade e Assistência Vosz), bônus, relato social e diagnóstico nunca vão para nenhum documento.
+
+## O que mudou do v1.3 para o v1.4
+
+- Novo **CAD-01 Caderno da Família** (27 páginas no modelo) e **ROT-01 Roteiro da Conversa de Matrícula** (4 páginas).
+- **VZ-16:** classificação = IVAV + bônus (até 12 pontos), máximo **112**. Novos bônus de território, participação e despesas essenciais. A dimensão "moradia" avalia só as condições da casa.
+- **VZ-01 §3:** critérios de prioridade reescritos com os novos bônus; religião e vínculo com igreja não entram na classificação.
+- **VZ-13:** cita os novos critérios, sem os pontos.
+- **VZ-04 e VZ-16 §7:** a não renovação encerra o VZ-04 no fim do semestre em curso.
+- **VZ-08 §5.1:** o professor vê, de saúde, só alergias, restrições alimentares, remédios de uso contínuo e contatos de emergência.
+- O manual (MAN-01) foi revisado.
+
+## Classificação (VZ-16 v1.4)
+
+| Parte | Pontos | Regra |
+|---|---|---|
+| IVAV | 0 a 100 | 8 dimensões, pesos aprovados |
+| Mãe solo, ou outro responsável único | +5, ou +3 | Não somam entre si |
+| Território | +2 | Cambuci ou bairro vizinho, lista definida pela Diretoria |
+| Participação da família | +2 | Reuniões, eventos ou programas do Vosz nos últimos 12 meses, registrados no sistema. Não conta culto, celebração religiosa nem vínculo com igreja |
+| Despesas essenciais | +2 | Aluguel, água, luz, gás, transporte e saúde acima de 50% da renda, conferidos na entrevista |
+| Irmão matriculado | +1 | Uma vez |
+| **Máximo** | **112** | Empate: a Diretoria decide e registra o motivo |
+
+Tabela de modalidades (salário mínimo, SM, por pessoa; SM de 2026 = R$ 1.621): bolsa integral até 1,5 SM **ou** IVAV a partir de 50; bolsa parcial de 50% (R$ 150) acima de 1,5 até 2 SM; contribuição integral (R$ 300) acima de 2 SM; vencimento no dia 10. A proposta de contribuição só aparece depois da classificação das integrais e nunca tira vaga de família com perfil de integral.
 
 ## Decisões da Diretoria
 
@@ -49,29 +67,23 @@ Ordem do pacote de matrícula inicial (MAN-01, fluxo B): VZ-01 → VZ-04 (ou VZ-
 - Quem assina pelo Instituto: Bruno Lima Monteiro, Diretor.
 - Canal de privacidade (VZ-08): contato@institutovosz.com.br.
 - Saída desacompanhada (VZ-06): a partir de 12 anos, se autorizada pelo responsável legal.
-- Contrato e VZ-11 são entregues em PDF, online.
+- Documentos entregues em PDF, online; a via pode ser online ou em papel, e a etapa "impresso" é opcional.
 - Valor de referência mensal: R$ 300,00.
-- Assinatura: baixar o PDF do sistema, enviar para a plataforma de assinatura (ainda não escolhida) e subir o PDF assinado de volta.
-- A Ficha de Saúde (VZ-09) vai dentro do pacote, que por isso é restrito.
-- A via da família pode ser entregue online ou em papel; a etapa "impresso" é opcional.
+- Assinatura: baixar o PDF, enviar para a plataforma de assinatura (ainda não escolhida) e subir o PDF assinado.
 
-04/12/2026, kit v1.3:
+04/12/2026, kits v1.3 e v1.4:
 1. O edital (VZ-13) é só de bolsas integrais. A contribuição é decisão interna, pela VZ-16.
-2. Tabela interna (VZ-16), em salário mínimo (SM) por pessoa:
-   - Bolsa integral: até 1,5 SM, **ou** IVAV a partir de 50 (qualquer renda).
-   - Bolsa parcial de 50% (R$ 150): acima de 1,5 até 2 SM.
-   - Contribuição integral (R$ 300): acima de 2 SM.
-   - Vencimento: dia 10.
-   - A proposta de contribuição só aparece depois da classificação das bolsas integrais e nunca tira vaga de família com perfil de bolsa integral.
-3. Pesos das 8 dimensões do IVAV (Índice de Vulnerabilidade e Assistência Vosz): aprovados como estão na minuta.
-4. Classificação = IVAV + bônus de responsável único + bônus de irmão. Mãe solo +5; outro responsável único +3 (não soma com mãe solo); irmão matriculado +1 (uma vez). Máximo 106. A dimensão "carga de cuidado" não pontua o fato de a família ser monoparental. Empate: a Diretoria decide e registra o motivo. Número de bolsas: por período, conforme a capacidade de cada turma.
-5. Compromissos da bolsa (VZ-04), com mínimo de 2 participações dos responsáveis por semestre. Descumprimento: notificação (VZ-12) → escuta → plano de 30 dias → não renovação no semestre seguinte (VZ-19). Nunca cobrar no semestre em curso.
-6. Dados de saúde: acesso da Coordenação e do Serviço Social.
-7. Escolinha de futebol: programa separado do contraturno, fora deste kit.
+2. Tabela de modalidades acima.
+3. Pesos das 8 dimensões do IVAV aprovados como na minuta.
+4. Classificação com bônus, máximo 112. "Carga de cuidado" não pontua monoparentalidade; "moradia" não pontua o aluguel.
+5. Compromissos da bolsa (VZ-04), com mínimo de 2 participações dos responsáveis por semestre. Descumprimento: VZ-12, escuta, plano de 30 dias, VZ-19 de não renovação, e o VZ-04 se encerra no fim do semestre. Nunca cobrar no semestre em curso.
+6. Saúde: ficha completa e VZ-17 com Coordenação e Serviço Social; o professor vê só o recorte do VZ-08 §5.1.
+7. Escolinha de futebol: programa separado, fora deste kit.
+8. Frequência: controlada no Bússola Social; o Vosz Acompanha não terá chamada.
 
 ## Ainda em aberto
 
+- Lista de bairros vizinhos ao Cambuci (bônus de território).
 - Datas, faixa etária e número de bolsas de cada edital (campos em branco no VZ-13).
-- Se haverá procuração.
-- Plataforma de assinatura.
+- Plataforma de assinatura e se haverá procuração.
 - Até o edital ser publicado, não informar valores às famílias.
