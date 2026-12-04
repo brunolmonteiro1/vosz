@@ -1,6 +1,6 @@
-# Documentos de matrícula (kit VZ v1.4)
+# Documentos de matrícula (kit VZ v1.5)
 
-Kit v1.4 e pacote "Fluxo de Atendimento v1.4", enviados pelo Instituto em 04/12/2026. Substituem o kit v1.3, que foi removido. O parecer jurídico (VZ-00) não faz parte do kit.
+Kit v1.5 e pacote "Fluxo de Atendimento v1.5", enviados pelo Instituto em 04/12/2026. Substituem o kit v1.4. O parecer jurídico (VZ-00) não faz parte do kit.
 São a referência de texto para a geração de PDF no Vosz Acompanha. O texto gerado deve ser idêntico ao destes arquivos.
 
 ## Pastas
@@ -11,7 +11,7 @@ São a referência de texto para a geração de PDF no Vosz Acompanha. O texto g
 | 1 Familia - Assinar na matricula | VZ-02 a VZ-09, os textos que entram na Parte 2 do Caderno | Família |
 | 2 Familia - Ler e levar para casa | VZ-01 Regulamento, VZ-13 Edital, VZ-14 Regimento | Família |
 | 3 Familia - Quando acontecer | Avulsos: VZ-10, VZ-11, VZ-12, VZ-17, VZ-18, VZ-19 | Família, quando houver |
-| 4 Interno - Equipe | MAN-01 Manual do Serviço Social, ROT-01 Roteiro da Conversa de Matrícula, VZ-15 Registro de Ocorrência, VZ-16 Política Interna | **Só a equipe interna** |
+| 4 Interno - Equipe | MAN-01 Manual do Serviço Social, ROT-01 Roteiro da Conversa de Matrícula, VZ-15 Registro de Ocorrência, VZ-16 Política Interna, VZ-20 Política de Proteção e Código de Conduta da Equipe | **Só a equipe interna** |
 | 5 Fluxo de atendimento | `fluxo-atendimento.md` (especificação de como o sistema monta o Caderno) e `d_fluxo.png` (diagrama das 5 etapas) | Equipe e sistema |
 
 **Uso interno:** VZ-16, ROT-01 e MAN-01 nunca aparecem para famílias nem para professores. O VZ-16 é só de Diretoria, Coordenação e Serviço Social. O VZ-13 é publicado, não assinado.
@@ -36,6 +36,14 @@ A Bruna escolhe só a **situação**; o sistema monta o conteúdo:
 | Avulsos | Documento próprio | VZ-10, VZ-11, VZ-12, VZ-17, VZ-18, VZ-19 |
 
 Pontuação do IVAV (Índice de Vulnerabilidade e Assistência Vosz), bônus, relato social e diagnóstico nunca vão para nenhum documento.
+
+## O que mudou do v1.4 para o v1.5
+
+- **VZ-14 Regimento** (7 páginas) ganhou: direitos e deveres da criança e da família (item 3); regras do dia a dia (item 4: celular, objetos e achados e perdidos, vestimenta, dano ao patrimônio, grupos de WhatsApp e redes); práticas restaurativas e acordo de reparação; novos exemplos de conduta; e o item 13, **Sugestões, reclamações e denúncias**, com prazo de resposta de 10 dias úteis. Os itens foram renumerados: condutas da criança = item 5, do adulto = item 7, medidas imediatas = item 9. Níveis, medidas e prazos não mudaram.
+- **Novo VZ-20 Política de Proteção e Código de Conduta da Equipe** (interno, assinado por colaboradores e voluntários): regra dos dois adultos, banheiros das crianças, contato físico, celular e redes, presentes, transporte, ponto focal de proteção e suplente, conduta diante de revelação da criança, certidões de antecedentes a cada 6 meses (ECA, art. 59-A) e medidas por descumprimento. Baseado no termo de salvaguarda que o Instituto já usava.
+- **VZ-02 cl. 14.2** (nova): cita o VZ-20 e o canal de reclamação. **VZ-01** cita as regras do dia a dia. **VZ-12** e **VZ-19** atualizam os números de item do Regimento.
+- **CAD-01** passa para 30 páginas (o Regimento entra completo na Parte 1). **ROT-01**, **MAN-01** e o fluxo (§8) foram atualizados.
+- Rodapé de todos os modelos: "Modelo v1.5 · dez/2026".
 
 ## O que mudou do v1.3 para o v1.4
 

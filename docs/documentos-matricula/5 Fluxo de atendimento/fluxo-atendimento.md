@@ -1,8 +1,8 @@
-# Fluxo de Atendimento — matrícula com o Caderno da Família (kit v1.4)
+# Fluxo de Atendimento — matrícula com o Caderno da Família (kit v1.5)
 
 Instituto Vosz · Vosz Acompanha · 04/12/2026
 
-Este pacote define como o sistema gera os documentos de matrícula. Os textos jurídicos estão no kit v1.4 (VZ-01 a VZ-19). O Caderno da Família (CAD-01) é a montagem desses textos num documento único, com uma assinatura.
+Este pacote define como o sistema gera os documentos de matrícula. Os textos jurídicos estão no kit v1.5 (VZ-01 a VZ-20). O Caderno da Família (CAD-01) é a montagem desses textos num documento único, com uma assinatura.
 
 ## 1. Arquivos deste pacote
 
@@ -12,6 +12,8 @@ Este pacote define como o sistema gera os documentos de matrícula. Os textos ju
 | ROT-01 Roteiro da Conversa de Matricula (.pdf e .docx) | Roteiro da Bruna: antes, conversa, escolhas, assinatura e via |
 | d_fluxo.png | Diagrama das 5 etapas, para o tutorial e o deck |
 | VZ-16 Politica Interna (.pdf) | Regras de modalidade e classificação (uso interno) |
+| VZ-14 Regimento de Convivencia (.pdf e .docx) | Regimento v1.5: direitos e deveres, regras do dia a dia, condutas, medidas e canal de reclamação |
+| VZ-20 Politica de Protecao da Equipe (.pdf e .docx) | Código de conduta da equipe (uso interno), base do módulo de equipe e do protocolo de proteção |
 | fluxo-atendimento.md | Esta especificação |
 
 ## 2. Etapas da matrícula
@@ -37,7 +39,7 @@ Regras:
 - VZ-04 se a modalidade for bolsa integral; VZ-05 se houve proposta de contribuição aprovada pela Coordenação (VZ-16 §8).
 - VZ-07 entra sempre, com "autorizo" ou "não autorizo" por finalidade. Recusa não bloqueia a matrícula.
 - VZ-17 é avulso, um por remédio, quando houver.
-- VZ-13 (edital), VZ-15, VZ-16, ROT-01 e o manual nunca vão para a família.
+- VZ-13 (edital), VZ-15, VZ-16, VZ-20, ROT-01 e o manual nunca vão para a família.
 
 ## 4. Estrutura do CAD-01 (como montar)
 
@@ -81,3 +83,33 @@ Pontos = IVAV (0–100) + bônus:
 | Irmão matriculado | +1 (uma vez) |
 
 Máximo: 112. A dimensão "moradia" do IVAV passa a avaliar só as condições da casa; o valor do aluguel entra no bônus de despesas. "Carga de cuidado" não pontua monoparentalidade. Empate: Diretoria, com motivo registrado. Religião e vínculo com igreja ficam fora de qualquer classificação.
+
+## 8. Novidades da v1.5: convivência, reclamações e proteção
+
+### 8.1 Regimento (VZ-14) renumerado
+Itens: 1 Para que serve · 2 Princípios · 3 Direitos e deveres · 4 Regras do dia a dia · 5 Condutas da criança · 6 Medidas para a criança · 7 Condutas do adulto · 8 Medidas para o adulto · 9 Medidas imediatas · 10 Procedimento · 11 Reincidência · 12 Desligamento · 13 Sugestões, reclamações e denúncias. Onde o sistema citar item do Regimento: criança = item 5, adulto = item 7, medida imediata = item 9. Níveis, medidas, prazos (5 + 5 dias úteis) e reincidência (30 d / 60 d / 12 m) **não mudaram**.
+
+### 8.2 Novos exemplos de conduta (catálogo de ocorrências)
+| Quem | Nível | Conduta nova |
+|---|---|---|
+| Criança | Leve | Celular ou aparelho fora das regras; vir sem calçado adequado depois de orientado |
+| Criança | Média | Fotografar ou gravar colegas sem autorização |
+| Criança | Grave | Bullying pela internet; divulgar imagem de colega ou ofendê-lo em grupos ou redes |
+| Adulto | Leve | Usar o grupo oficial para assunto particular ou propaganda depois de orientado |
+| Adulto | Média | Desrespeito à equipe por mensagem; discussão no grupo oficial |
+| Adulto | Grave | Ofender ou expor equipe, crianças ou famílias em grupos ou redes; danificar patrimônio de propósito (gera também ressarcimento) |
+
+Medida nova: na restrição de acesso do adulto, opção "saída do grupo oficial". Para a criança: campo "acordo de reparação" (texto) nas medidas leve e média; dano causado por criança **nunca** gera cobrança.
+
+### 8.3 Reclamações e sugestões (novo registro)
+- Campos: data, quem fez (família / criança / equipe / anônimo), assunto (atividades e rotina · reclamação sobre a equipe · suspeita de violência), descrição, pessoa citada (opcional), responsável pela análise, resposta, data da resposta.
+- Prazo: **10 dias úteis**, com alerta de vencimento.
+- Encaminhamento automático: rotina → Coordenação; reclamação sobre a equipe → Serviço Social ou Diretoria; suspeita de violência → ponto focal de proteção, **no mesmo dia**.
+- A pessoa citada na reclamação **não vê** o registro nem participa da análise.
+- A família nunca é prejudicada por reclamar; o registro não aparece no histórico da criança.
+
+### 8.4 Equipe e proteção (VZ-20)
+- No cadastro de cada colaborador, estagiário, voluntário ou prestador: vínculo, VZ-20 assinado (data e PDF), data da integração, data das certidões de antecedentes criminais e **vencimento em 6 meses** (ECA, art. 59-A), com alerta 30 dias antes.
+- Configuração: ponto focal de proteção e suplente (definidos pela Diretoria).
+- Suspeita envolvendo alguém da equipe: marcar "afastado das atividades com crianças" durante a apuração. Registros de proteção têm acesso restrito (Serviço Social, ponto focal, Diretoria).
+- Use apenas dados fictícios em testes e seeds.
