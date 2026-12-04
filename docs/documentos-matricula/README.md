@@ -1,25 +1,33 @@
 # Documentos de matrícula (kit VZ)
 
-Modelos v1.0 (dez/2026) enviados pelo Instituto em 03/12/2026, com o manual do Serviço Social (MAN-01) e o parecer de revisão (VZ-00).
+Kit v1.1 enviado pelo Instituto em 04/12/2026 (arquivo "Documentos_Vosz_v1.1"). Substitui o kit de 03/12/2026, que foi removido.
+Os rodapés dos arquivos ainda dizem "v1.0 · dez/2026".
 São a referência de texto para a geração de PDF no Vosz Acompanha. O texto gerado deve ser idêntico ao destes arquivos.
 
-Situação: o VZ-00 recomenda validação por advogado inscrito na OAB antes do uso oficial.
+O que mudou em relação ao kit anterior:
+- O VZ-00 (parecer de revisão jurídica) não faz mais parte do kit.
+- VZ-04 passou a ser "Termo de Concessão de Bolsa Integral".
+- VZ-05 passou a ser "Termo de Bolsa Parcial ou Contribuição Integral" e não está mais bloqueado: vale conforme a faixa do edital.
+- Novo VZ-13, Edital de Vagas do Contraturno: define as faixas de renda, os percentuais de bolsa e o valor de referência.
+- O manual (MAN-01) veio também em Word.
 
-| Código | Documento | Quando | Pacote |
-|---|---|---|---|
-| VZ-01 | Regulamento e Manual da Família (recibo) | Matrícula inicial e nova versão | Matrícula inicial |
-| VZ-02 | Contrato de Matrícula | Todo semestre | Inicial e continuidade |
-| VZ-03 | Termo de Compromisso e Engajamento Familiar | Com cada contrato | Inicial e continuidade |
-| VZ-04 | Termo de Concessão de Gratuidade Integral | Anual, após análise | Inicial e renovação |
-| VZ-05 | Participação com Contribuição | **Bloqueado** até liberação da Diretoria | — |
-| VZ-06 | Retirada e Saída | Matrícula e quando mudar | Inicial; continuidade se mudou |
-| VZ-07 | Uso de Imagem e Voz (facultativo) | Matrícula | Inicial |
-| VZ-08 | Aviso de Privacidade e Consentimentos LGPD | Matrícula | Inicial |
-| VZ-09 | Ficha de Saúde, Atividade Física e Emergência (restrita) | Matrícula, revisão semestral | Inicial; continuidade se mudou |
-| VZ-10 | Autorização para Atividade Externa | Cada atividade | Avulso (lote por turma) |
-| VZ-11 | Comunicado de Decisão sobre Vaga | Após reunião de vagas | Avulso |
-| VZ-12 | Notificação à Família | Etapas de acompanhamento | Avulso |
+| Código | Documento | Quando | Quem assina | Validade |
+|---|---|---|---|---|
+| VZ-01 | Regulamento e Manual da Família (recibo) | Matrícula inicial e nova versão | Responsável (recibo) | Até nova versão |
+| VZ-02 | Contrato de Matrícula | Todo semestre | Responsável e Instituto | Semestre |
+| VZ-03 | Termo de Engajamento Familiar | Junto com o contrato | Responsável e Instituto | Semestre |
+| VZ-04 | Bolsa Integral | Uma vez por ano, após a análise | Responsável e Instituto | 12 meses |
+| VZ-05 | Bolsa Parcial ou Contribuição Integral | Uma vez por ano, após a análise | Responsável financeiro e Instituto | 12 meses |
+| VZ-06 | Retirada e Saída | Matrícula e sempre que mudar | Responsável legal | Até ser alterado |
+| VZ-07 | Imagem e Voz (facultativo) | Matrícula | Responsável legal | Até revogação |
+| VZ-08 | Aviso de Privacidade (LGPD) | Matrícula | Responsável legal | Até revogação |
+| VZ-09 | Ficha de Saúde (restrita) | Matrícula e sempre que mudar | Responsável legal | Revisar todo semestre |
+| VZ-10 | Atividade Externa | Cada passeio ou evento | Responsável legal | Só aquele evento |
+| VZ-11 | Comunicado de Decisão | Depois da reunião de vagas | Instituto (família dá ciência) | — |
+| VZ-12 | Notificação à Família | Etapas de acompanhamento | Instituto (família dá recibo) | — |
+| VZ-13 | Edital de Vagas | A cada período de inscrição | Diretor-Presidente | Período do edital |
 
-Ordem do pacote de matrícula inicial (MAN-01, fluxo B): VZ-01 → VZ-04 → VZ-02 → VZ-03 → VZ-06 → VZ-07 → VZ-08 → VZ-09.
+Ordem do pacote de matrícula inicial (MAN-01, fluxo B): VZ-01 → VZ-04 ou VZ-05 (conforme a faixa do edital) → VZ-02 → VZ-03 → VZ-06 → VZ-07 → VZ-08 → VZ-09.
 
-Pendências da Diretoria (MAN-01, seção 7): signatário do Instituto (nome, cargo, procuração); e-mail do canal de privacidade (VZ-08); liberação do VZ-05; VZ-11 em papel ou só registro; idade mínima para saída desacompanhada (proposta: 12 anos).
+Pendências da Diretoria (MAN-01, seção 7): quem assina pelo Instituto (nome, cargo, procuração); e-mail do canal de privacidade (VZ-08); valor de referência, percentuais de bolsa e faixas de renda do edital (VZ-13); VZ-11 em papel ou não; idade mínima para saída desacompanhada (proposta: 12 anos).
+Até essas definições, os modelos são usados com os campos em branco e nenhum valor é informado às famílias antes da publicação do edital.
