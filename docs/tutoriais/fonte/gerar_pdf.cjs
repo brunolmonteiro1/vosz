@@ -21,7 +21,7 @@ async function render(b, pages, out) {
     s4: /^\s*4\s+Triagem e entrevistas/m, s5: /^\s*5\s+Ocorrências e pauta de quinta/m, s6: /^\s*6\s+Agenda e visitas/m,
     s7: /^\s*7\s+Lançamentos no Bússola/m, s8: /^\s*8\s+Importação do Bússola/m, s9: /Novo fluxo dos documentos de/,
     's9-regras': /9\.1 As cinco regras de ouro \(/, 's9-docs': /9\.2 Os documentos VZ e quem assina \(/, 's9-fluxos': /9\.3 Fluxos do dia a dia \(A a H\) \(/,
-    's9-pacotes': /^\s*9\.4 Pacote de documentos por situação\s*$/m, 's9-passos': /^\s*9\.5 Passo a passo/m, 's9-pend': /9\.6 Pendências da Diretoria \(/, s10: /^\s*10\s+Privacidade e quem procurar/m,
+    's9-pacotes': /^\s*9\.4 Pacote de documentos por situação\s*$/m, 's9-passos': /^\s*9\.5 Passo a passo/m, 's9-pend': /9\.6 Decisões e pendências da Diretoria \(/, s10: /^\s*10\s+Privacidade e quem procurar/m,
   };
   const pg = {};
   for (const [k, re] of Object.entries(alvo)) {

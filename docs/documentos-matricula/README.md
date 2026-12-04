@@ -29,5 +29,11 @@ O que mudou em relação ao kit anterior:
 
 Ordem do pacote de matrícula inicial (MAN-01, fluxo B): VZ-01 → VZ-04 ou VZ-05 (conforme a faixa do edital) → VZ-02 → VZ-03 → VZ-06 → VZ-07 → VZ-08 → VZ-09.
 
-Pendências da Diretoria (MAN-01, seção 7): quem assina pelo Instituto (nome, cargo, procuração); e-mail do canal de privacidade (VZ-08); valor de referência, percentuais de bolsa e faixas de renda do edital (VZ-13); VZ-11 em papel ou não; idade mínima para saída desacompanhada (proposta: 12 anos).
-Até essas definições, os modelos são usados com os campos em branco e nenhum valor é informado às famílias antes da publicação do edital.
+Decisões da Diretoria (04/12/2026):
+- Quem assina pelo Instituto: Bruno Lima Monteiro.
+- Canal de privacidade (VZ-08): contato@institutovosz.com.br.
+- Saída desacompanhada (VZ-06): a partir de 12 anos, se autorizada pelo responsável legal.
+- Contrato e VZ-11 são entregues em PDF, online (não em papel).
+
+Ainda em aberto: valor de referência, percentuais de bolsa e faixas de renda do edital (VZ-13); cargo do signatário e se haverá procuração.
+Até o edital ser publicado, os modelos são usados com os campos de valor em branco e nenhum valor é informado às famílias.
