@@ -88,7 +88,32 @@ As recomendações abaixo são o que eu faria se nada for dito.
 
 Pequenos ajustes de texto para a próxima versão do kit (não bloqueiam o sistema): no VZ-16 os itens 3.1 e 3.2 estão dentro da seção 4; o VZ-03 tem campo de representante, mas a assinatura já vem preenchida; o MAN-01 §6 não lista o VZ-05 na pasta; o VZ-01 §9 não cita o VZ-17 e o VZ-18; o VZ-13 tem uma página 3 vazia; o prazo de revisão do VZ-11 não diz se são dias úteis.
 
-## 4. Ordem proposta
+## 4. Quais documentos cada família assina (proposta para o Bloco 4)
+
+A Bruna não escolhe documento por documento na entrevista. A entrevista serve para a classificação. Depois da decisão (VZ-11), o sistema monta o pacote sozinho com as regras abaixo, e a Bruna só confere e, se precisar, acrescenta um documento opcional.
+
+**Matrícula inicial, para cada criança:**
+
+| Documento | Situação | Regra no sistema |
+|---|---|---|
+| VZ-01 Regulamento (recibo) e VZ-14 Regimento (recibo) | Obrigatório | Sempre. O VZ-01 §9 diz que o recibo do VZ-14 vai junto com o do VZ-01; o checklist do MAN-01 §3.B esqueceu o VZ-14. |
+| VZ-04 Bolsa Integral **ou** VZ-05 Parcial/Contribuição | Obrigatório, um dos dois | Escolhido pela modalidade aprovada. Nunca os dois. |
+| VZ-02 Contrato e VZ-03 Engajamento | Obrigatório | Sempre. |
+| VZ-06 Retirada e Saída | Obrigatório | Sempre. A saída desacompanhada só aparece para criança com 12 anos ou mais. |
+| VZ-07 Imagem e Voz | Facultativo | Sempre entra no pacote; a família marca autorizo ou não autorizo em cada finalidade. Recusar não afeta a vaga. |
+| VZ-08 Privacidade | Obrigatório | Sempre. Os itens b e c são facultativos dentro dele. |
+| VZ-09 Ficha de Saúde | Obrigatório, restrito | Sempre. Deixa o pacote inteiro restrito. |
+| VZ-17 Medicamento | Condicional | Só se a VZ-09 indicar remédio a tomar no Instituto. Um por remédio. |
+
+**Continuidade no semestre seguinte:** VZ-02 e VZ-03 sempre. VZ-06 e VZ-09 só se algo mudou (o sistema pergunta). VZ-04 ou VZ-05 só se o termo vigente vencer antes do fim do semestre.
+
+**Irmão que entra depois:** pacote próprio da criança; aproveita a entrevista da família se ainda estiver válida.
+
+**Avulsos, fora do pacote:** VZ-10 por atividade externa; VZ-18 por viagem fora da comarca; VZ-11, VZ-12 e VZ-19 conforme o caso; VZ-15 é registro interno.
+
+**Nunca vão para a família:** VZ-13 é publicado, não assinado; VZ-16 e MAN-01 são internos.
+
+## 5. Ordem proposta
 
 1. Bloco 7 (playbook, tutorial, deck) e Bloco 8 (simulação): não gastam crédito.
 2. Bloco 1 e Bloco 3: pequenos, destravam o resto.
