@@ -34,6 +34,7 @@ Decisões da Diretoria (04/12/2026):
 - Canal de privacidade (VZ-08): contato@institutovosz.com.br.
 - Saída desacompanhada (VZ-06): a partir de 12 anos, se autorizada pelo responsável legal.
 - Contrato e VZ-11 são entregues em PDF, online (não em papel).
+- Valor de referência mensal: R$ 300,00 (valor cobrado hoje).
 
-Ainda em aberto: valor de referência, percentuais de bolsa e faixas de renda do edital (VZ-13); se haverá procuração; o VZ-13 traz "Diretor-Presidente" como signatário do edital, a conferir com o cargo "Diretor".
+Ainda em aberto: percentuais de bolsa, faixas de renda, reserva de vagas para bolsa integral e vencimento no edital (VZ-13); se haverá procuração; o VZ-13 traz "Diretor-Presidente" como signatário do edital, a conferir com o cargo "Diretor".
 Até o edital ser publicado, os modelos são usados com os campos de valor em branco e nenhum valor é informado às famílias.
