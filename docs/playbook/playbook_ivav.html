@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Playbook IVAV e classificação · Vosz Acompanha</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo:#4200AC; --roxo-escuro:#2A006E; --roxo-claro:#EFE8FB; --roxo-medio:#B9A6E8;
+    --rosa:#FF00A7; --rosa-escuro:#C4007F; --rosa-claro:#FFE5F6;
+    --amarelo:#FCDD32; --amarelo-claro:#FFF7CC; --palco:#160041;
+    --texto:#1E1433; --cinza:#5B5470; --cinza-claro:#F4F1F8; --linha:#DAD3EA;
+    --verde:#1F8A5B; --verde-claro:#E3F4EC;
+    --f1:#E8E1F7; --f2:#C9B8F0; --f3:#8E6BDE; --f4:#4200AC;
+  }
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin:0; font: 11pt/1.45 "PT Sans", sans-serif; color: var(--texto); background:#fff; }
+  .pg { width:297mm; height:210mm; position:relative; overflow:hidden; padding:15mm 17mm 16mm; break-after:page; display:flex; flex-direction:column; }
+  .pg:last-child { break-after:auto; }
+  .rodape { position:absolute; left:17mm; right:17mm; bottom:7mm; display:flex; justify-content:space-between; font-size:8.5pt; color:#7A7290; }
+  .rodape b { color:var(--roxo); }
+  .palco .rodape, .palco .rodape b { color:#9d8fc4; }
+  h1,h2,.display { font-family:"Archivo Black", sans-serif; font-weight:400; color:var(--roxo); margin:0; }
+  h1 { font-size:24pt; line-height:1.12; }
+  h2 { font-size:15pt; line-height:1.2; }
+  h3 { font-size:12.5pt; margin:0 0 1.5mm; color:var(--roxo-escuro); }
+  p { margin:0 0 2.4mm; }
+  .eyebrow { font-weight:700; letter-spacing:.18em; font-size:9pt; color:var(--rosa-escuro); text-transform:uppercase; margin-bottom:2mm; }
+  .topo { display:flex; align-items:flex-end; justify-content:space-between; gap:10mm; margin-bottom:6mm; }
+  .topo .num { font-family:"Archivo Black"; font-size:40pt; line-height:.9; color:var(--rosa); }
+  .lead { font-size:12.5pt; color:var(--cinza); max-width:200mm; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8mm; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:6mm; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:5mm; }
+  .card { background:#fff; border:1px solid var(--linha); border-radius:4mm; padding:5mm; }
+  .card.roxo { background:var(--roxo-claro); border-color:#d8cbf5; }
+  .card.rosa { background:var(--rosa-claro); border-color:#ffc2e8; }
+  .card.amarelo { background:var(--amarelo-claro); border-color:#f1dc6e; }
+  .card.verde { background:var(--verde-claro); border-color:#bfe3d0; }
+  .tag { display:inline-block; font-size:8.5pt; font-weight:700; padding:.6mm 2.4mm; border-radius:10mm; background:var(--roxo-claro); color:var(--roxo); }
+  .tag.rosa { background:var(--rosa-claro); color:var(--rosa-escuro); }
+  .tag.amarelo { background:var(--amarelo); color:#5a4a00; }
+  .tag.verde { background:var(--verde-claro); color:var(--verde); }
+  .aviso { border-left:2mm solid var(--rosa); background:var(--rosa-claro); padding:3.5mm 5mm; border-radius:0 3mm 3mm 0; }
+  .nota { font-size:9.5pt; color:var(--cinza); }
+  table { border-collapse:collapse; width:100%; font-size:10pt; }
+  th { text-align:left; font-size:8.5pt; letter-spacing:.06em; text-transform:uppercase; color:var(--roxo); border-bottom:2px solid var(--roxo); padding:1.8mm 2mm; }
+  td { border-bottom:1px solid var(--linha); padding:1.8mm 2mm; vertical-align:top; }
+  .big { font-family:"Archivo Black"; color:var(--roxo); }
+  ul.limpa { list-style:none; padding:0; margin:0; }
+  ul.limpa li { padding-left:6mm; position:relative; margin-bottom:1.6mm; }
+  ul.limpa li::before { content:""; position:absolute; left:0; top:2.1mm; width:2.6mm; height:2.6mm; border-radius:50%; background:var(--rosa); }
+  svg text { font-family:"PT Sans", sans-serif; }
+  .palco { background:var(--palco); color:#fff; }
+  .palco h1, .palco h2 { color:#fff; }
+  .palco .lead { color:#d9cff0; }
+  .simb { position:absolute; right:-40mm; top:20mm; width:170mm; opacity:.14; }
+  .passo { display:flex; gap:4mm; align-items:flex-start; }
+  .bola { flex:none; width:9mm; height:9mm; border-radius:50%; background:var(--roxo); color:#fff; font-family:"Archivo Black"; font-size:11pt; display:flex; align-items:center; justify-content:center; }
+  .bola.rosa { background:var(--rosa); }
+  .sumario li { margin-bottom:2.2mm; font-size:12pt; }
+  .sumario b { color:var(--rosa-escuro); display:inline-block; width:10mm; }
+  .tela { border:1px solid var(--linha); border-radius:3mm; overflow:hidden; box-shadow:0 2mm 6mm rgba(34,24,51,.12); }
+  .tela img { display:block; width:100%; }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="pg palco" style="justify-content:flex-end; padding-bottom:28mm">
+  <img class="simb" src="img/simbolo-cor.png" alt="">
+  <img src="img/logo-horizontal-negativo.png" alt="Instituto Vosz" style="position:absolute; left:17mm; top:15mm; height:16mm">
+  <p class="eyebrow" style="color:var(--amarelo)">Playbook da equipe · dezembro de 2026</p>
+  <h1 class="display" style="font-size:44pt; color:#fff; max-width:220mm">IVAV, fila e bolsa</h1>
+  <p class="lead" style="font-size:15pt; margin-top:4mm; max-width:210mm">Como a entrevista vira uma nota, como a nota vira uma posição na fila e por que isso não define quanto a família paga.</p>
+  <p style="margin-top:8mm; color:#b9acd9; font-size:10pt">Vosz Acompanha · uso interno · exemplos com famílias fictícias</p>
+</section>
+
+<!-- SUMÁRIO + IDEIA CENTRAL -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Antes de tudo</p><h1>Duas perguntas diferentes, duas réguas diferentes</h1></div></div>
+  <div class="grid2" style="grid-template-columns:1.25fr 1fr; flex:1">
+    <div>
+      <svg viewBox="0 0 520 300" width="100%">
+        <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4200AC"/></marker>
+        <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C4007F"/></marker></defs>
+        <rect x="10" y="110" width="140" height="80" rx="14" fill="#160041"/>
+        <text x="80" y="143" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Entrevista</text>
+        <text x="80" y="164" fill="#d9cff0" font-size="12" text-anchor="middle">uma por família</text>
+        <path d="M150 135 C 200 135, 200 60, 245 60" stroke="#4200AC" stroke-width="3" fill="none" marker-end="url(#ar)"/>
+        <path d="M150 165 C 200 165, 200 240, 245 240" stroke="#C4007F" stroke-width="3" fill="none" marker-end="url(#ar2)"/>
+        <rect x="250" y="15" width="260" height="95" rx="14" fill="#EFE8FB" stroke="#4200AC" stroke-width="2"/>
+        <text x="270" y="45" fill="#4200AC" font-size="18" font-weight="700">IVAV · situação inteira</text>
+        <text x="270" y="68" fill="#1E1433" font-size="13">8 dimensões → nota de 0 a 100</text>
+        <text x="270" y="90" fill="#1E1433" font-size="13" font-weight="700">Decide a ORDEM NA FILA</text>
+        <rect x="250" y="192" width="260" height="95" rx="14" fill="#FFE5F6" stroke="#C4007F" stroke-width="2"/>
+        <text x="270" y="222" fill="#C4007F" font-size="18" font-weight="700">Edital · só a renda</text>
+        <text x="270" y="245" fill="#1E1433" font-size="13">renda por pessoa → faixa</text>
+        <text x="270" y="267" fill="#1E1433" font-size="13" font-weight="700">Decide QUANTO A FAMÍLIA PAGA</text>
+      </svg>
+      <div class="aviso" style="margin-top:4mm"><b>Uma família pode estar no topo da fila e mesmo assim pagar contribuição, ou o contrário.</b> A página 9 mostra dois exemplos lado a lado.</div>
+    </div>
+    <div class="card roxo">
+      <h3>Neste playbook</h3>
+      <ol class="limpa sumario" style="list-style:none; padding:0; margin:3mm 0 0">
+        <li><b>3</b>O caminho completo, da procura à matrícula</li>
+        <li><b>4</b>A entrevista</li>
+        <li><b>5</b>As 8 dimensões do IVAV</li>
+        <li><b>6</b>Faixas e prazos de retorno</li>
+        <li><b>7</b>Exemplo de cálculo, passo a passo</li>
+        <li><b>8</b>A classificação (ranking)</li>
+        <li><b>9</b>IVAV × edital: dois exemplos</li>
+        <li><b>10</b>Decisão, vaga e continuidade</li>
+        <li><b>11</b>Regras de ouro e o que ainda falta</li>
+      </ol>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>2</b></div>
+</section>
+
+<!-- CAMINHO COMPLETO -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Visão geral</p><h1>Da procura à matrícula</h1></div><div class="num">01</div></div>
+  <svg viewBox="0 0 1000 250" width="100%">
+    <defs><marker id="a3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF00A7"/></marker></defs>
+    <g font-size="14">
+      <g><rect x="0" y="40" width="150" height="120" rx="16" fill="#EFE8FB"/><circle cx="30" cy="40" r="18" fill="#4200AC"/><text x="30" y="46" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+        <text x="75" y="85" text-anchor="middle" font-weight="700" fill="#2A006E" font-size="16">Acolhida</text><text x="75" y="108" text-anchor="middle" fill="#5B5470">cadastro e pedido</text><text x="75" y="126" text-anchor="middle" fill="#5B5470">de cada criança</text></g>
+      <line x1="152" y1="100" x2="190" y2="100" stroke="#FF00A7" stroke-width="3" marker-end="url(#a3)"/>
+      <g><rect x="200" y="40" width="150" height="120" rx="16" fill="#EFE8FB"/><circle cx="230" cy="40" r="18" fill="#4200AC"/><text x="230" y="46" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+        <text x="275" y="85" text-anchor="middle" font-weight="700" fill="#2A006E" font-size="16">Entrevista</text><text x="275" y="108" text-anchor="middle" fill="#5B5470">uma por família,</text><text x="275" y="126" text-anchor="middle" fill="#5B5470">por seções</text></g>
+      <line x1="352" y1="100" x2="390" y2="100" stroke="#FF00A7" stroke-width="3" marker-end="url(#a3)"/>
+      <g><rect x="400" y="40" width="150" height="120" rx="16" fill="#4200AC"/><circle cx="430" cy="40" r="18" fill="#FF00A7"/><text x="430" y="46" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+        <text x="475" y="85" text-anchor="middle" font-weight="700" fill="#fff" font-size="16">IVAV</text><text x="475" y="108" text-anchor="middle" fill="#d9cff0">nota de 0 a 100</text><text x="475" y="126" text-anchor="middle" fill="#d9cff0">com memória</text></g>
+      <line x1="552" y1="100" x2="590" y2="100" stroke="#FF00A7" stroke-width="3" marker-end="url(#a3)"/>
+      <g><rect x="600" y="40" width="150" height="120" rx="16" fill="#EFE8FB"/><circle cx="630" cy="40" r="18" fill="#4200AC"/><text x="630" y="46" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+        <text x="675" y="85" text-anchor="middle" font-weight="700" fill="#2A006E" font-size="16">Classificação</text><text x="675" y="108" text-anchor="middle" fill="#5B5470">IVAV + irmão</text><text x="675" y="126" text-anchor="middle" fill="#5B5470">por oferta de vaga</text></g>
+      <line x1="752" y1="100" x2="790" y2="100" stroke="#FF00A7" stroke-width="3" marker-end="url(#a3)"/>
+      <g><rect x="800" y="40" width="190" height="120" rx="16" fill="#FFE5F6"/><circle cx="830" cy="40" r="18" fill="#C4007F"/><text x="830" y="46" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+        <text x="895" y="80" text-anchor="middle" font-weight="700" fill="#C4007F" font-size="16">Decisão e vaga</text><text x="895" y="103" text-anchor="middle" fill="#5B5470">VZ-11 · faixa do edital</text><text x="895" y="121" text-anchor="middle" fill="#5B5470">VZ-04 ou VZ-05</text><text x="895" y="139" text-anchor="middle" fill="#5B5470">documentos e matrícula</text></g>
+      <path d="M 75 175 L 75 215 L 475 215 L 475 175" fill="none" stroke="#C4007F" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <rect x="160" y="200" width="230" height="30" rx="15" fill="#C4007F"/><text x="275" y="220" fill="#fff" text-anchor="middle" font-weight="700">Urgência: tarefa na hora, sem esperar</text>
+    </g>
+  </svg>
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card"><h3>Unidade de cada coisa</h3><ul class="limpa"><li><b>Entrevista e IVAV:</b> da família.</li><li><b>Pedido, decisão e matrícula:</b> de cada criança, por turno e período.</li></ul></div>
+    <div class="card"><h3>Quem faz</h3><ul class="limpa"><li><b>Bruna (Serviço Social):</b> acolhe, entrevista, instrui.</li><li><b>Coordenação:</b> compara e decide a vaga.</li><li><b>Diretoria:</b> exceções e empates sem regra.</li></ul></div>
+    <div class="card rosa"><h3>Urgência fura a fila</h3><p>Fome, risco ou proteção da criança geram tarefa imediata, com qualquer nota e mesmo com a entrevista incompleta.</p></div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>3</b></div>
+</section>
+
+<!-- ENTREVISTA -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Passo 2</p><h1>A entrevista</h1></div><div class="num">02</div></div>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <p class="lead" style="margin-bottom:4mm">A Bruna começa pelo que <b>mudou</b> desde o cadastro do Bússola. Cada dado mostra de onde veio e se já foi conferido com a família.</p>
+      <div style="display:flex; flex-direction:column; gap:3mm">
+        <div class="passo"><div class="bola">1</div><div><b>Quem mora na casa e quem responde pela criança</b><br><span class="nota">Morador, responsável legal, contato e quem pode buscar são coisas diferentes.</span></div></div>
+        <div class="passo"><div class="bola">2</div><div><b>Renda</b><br><span class="nota">De onde vem, se varia de mês para mês e se o "zero" do cadastro é verdadeiro.</span></div></div>
+        <div class="passo"><div class="bola">3</div><div><b>Alimentação (escala EBIA)</b><br><span class="nota">Perguntas padronizadas sobre comida em casa.</span></div></div>
+        <div class="passo"><div class="bola">4</div><div><b>Moradia, cuidado, saúde, direitos e rede de apoio</b><br><span class="nota">Registrar a condição concreta, não um rótulo.</span></div></div>
+        <div class="passo"><div class="bola rosa">!</div><div><b>"Tem alguma coisa que precisa de ajuda hoje?"</b><br><span class="nota">Se sim, abre ação imediata, com responsável e data de retorno.</span></div></div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:5mm">
+      <div class="card roxo"><h3>Rascunho salvo a cada passo</h3><p>Dá para marcar a entrevista como feita mesmo com dado pendente. Só a decisão que <b>precisa</b> daquele dado espera a conferência.</p></div>
+      <div class="card amarelo"><h3>Renda zero ≠ renda desconhecida</h3><p>"Zero confirmado" é uma situação real. "Não sabemos" fica em branco e impede a nota definitiva. Nunca transforme uma coisa na outra.</p></div>
+      <div class="card"><h3>Irmãos</h3><p>Uma entrevista serve para os dois irmãos. Cada criança tem o seu pedido, contrato e histórico.</p></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>4</b></div>
+</section>
+
+<!-- 8 DIMENSÕES -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Passo 3 · IVAV</p><h1>As 8 dimensões e quanto cada uma pode pesar</h1></div><div class="num">03</div></div>
+  <div class="grid2" style="grid-template-columns:1.35fr 1fr">
+    <svg viewBox="0 0 560 360" width="100%">
+      <g font-size="13">
+        <!-- escala -->
+        <g fill="#7A7290" font-size="11"><text x="200" y="14">0</text><text x="290" y="14" text-anchor="middle">5</text><text x="380" y="14" text-anchor="middle">10</text><text x="470" y="14" text-anchor="middle">15</text><text x="550" y="14" text-anchor="middle">25</text></g>
+        <!-- cada barra: largura = pts * 18 -->
+        <text x="0" y="45" font-weight="700" fill="#2A006E">Renda por pessoa</text>
+                <rect x="200" y="30" width="350" height="22" rx="4" fill="#4200AC"/>
+        <text x="540" y="46" fill="#fff" font-weight="700" text-anchor="end">até 25</text>
+
+        <text x="0" y="88" font-weight="700" fill="#2A006E">Alimentação (EBIA)</text>
+        <rect x="200" y="73" width="270" height="22" rx="4" fill="#4200AC" opacity=".7"/><text x="460" y="89" fill="#fff" font-weight="700" text-anchor="end">até 15</text>
+        <text x="0" y="131" font-weight="700" fill="#2A006E">Moradia e território</text>
+        <rect x="200" y="116" width="270" height="22" rx="4" fill="#4200AC" opacity=".7"/><text x="460" y="132" fill="#fff" font-weight="700" text-anchor="end">até 15</text>
+        <text x="0" y="174" font-weight="700" fill="#2A006E">Carga de cuidado</text>
+        <rect x="200" y="159" width="270" height="22" rx="4" fill="#4200AC" opacity=".7"/><text x="460" y="175" fill="#fff" font-weight="700" text-anchor="end">até 15</text>
+        <text x="0" y="217" font-weight="700" fill="#2A006E">Trabalho e estabilidade</text>
+        <rect x="200" y="202" width="180" height="22" rx="4" fill="#4200AC" opacity=".55"/><text x="370" y="218" fill="#fff" font-weight="700" text-anchor="end">até 10</text>
+        <text x="0" y="260" font-weight="700" fill="#2A006E">Saúde e barreiras</text>
+        <rect x="200" y="245" width="180" height="22" rx="4" fill="#4200AC" opacity=".55"/><text x="370" y="261" fill="#fff" font-weight="700" text-anchor="end">até 10</text>
+        <text x="0" y="303" font-weight="700" fill="#2A006E">Acesso a direitos</text>
+        <rect x="200" y="288" width="90" height="22" rx="4" fill="#FF00A7" opacity=".75"/><text x="282" y="304" fill="#fff" font-weight="700" text-anchor="end">até 5</text>
+        <text x="0" y="346" font-weight="700" fill="#2A006E">Rede e choque recente</text>
+        <rect x="200" y="331" width="90" height="22" rx="4" fill="#FF00A7" opacity=".75"/><text x="282" y="347" fill="#fff" font-weight="700" text-anchor="end">até 5</text>
+      </g>
+    </svg>
+    <div>
+      <table>
+        <tr><th>Dimensão</th><th>Níveis e pontos</th></tr>
+        <tr><td><b>Renda por pessoa</b></td><td>acima de 1 SM = 0 · ½ a 1 = 10 · ¼ a ½ = 20 · até ¼ = 25</td></tr>
+        <tr><td><b>Alimentação</b></td><td>segura 0 · leve 5 · moderada 10 · grave 15</td></tr>
+        <tr><td><b>Moradia</b></td><td>adequada 0 · sobrecarga 5 · irregular 10 · rua ou perda iminente 15</td></tr>
+        <tr><td><b>Cuidado</b></td><td>sem sobrecarga 0 · um fator 5 · vários 10 · intenso e sem apoio 15</td></tr>
+        <tr><td><b>Trabalho</b></td><td>regular 0 · informal 5 · sem renda do trabalho 10</td></tr>
+        <tr><td><b>Saúde</b></td><td>sem barreira 0 · recorrente 5 · severa 10</td></tr>
+        <tr><td><b>Direitos</b></td><td>regular 0 · uma barreira 3 · várias 5</td></tr>
+        <tr><td><b>Rede</b></td><td>suficiente 0 · frágil 3 · sem apoio 5</td></tr>
+      </table>
+      <p class="nota" style="margin-top:3mm">SM = salário mínimo (R$ 1.621 em 2026). Em reais por pessoa: ¼ = R$ 405,25 · ½ = R$ 810,50 · 1 = R$ 1.621. <b>Soma máxima: 100.</b> Uma categoria por dimensão; a mesma condição não conta duas vezes.</p>
+      <p class="nota"><span class="tag amarelo">Pendente</span> Os pontos são a minuta inicial e aguardam aprovação da Diretoria, assim como um eventual bônus para mãe solo.</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>5</b></div>
+</section>
+
+<!-- FAIXAS -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Passo 3 · IVAV</p><h1>A nota vira uma faixa e um prazo de retorno</h1></div><div class="num">04</div></div>
+  <svg viewBox="0 0 1000 190" width="100%">
+    <g font-size="15">
+      <rect x="0" y="40" width="290" height="70" fill="#E8E1F7" rx="12"/>
+      <rect x="290" y="40" width="200" height="70" fill="#C9B8F0"/>
+      <rect x="490" y="40" width="200" height="70" fill="#8E6BDE"/>
+      <rect x="690" y="40" width="310" height="70" fill="#4200AC" rx="12"/>
+      <rect x="680" y="40" width="20" height="70" fill="#4200AC"/>
+      <text x="145" y="72" text-anchor="middle" font-weight="700" fill="#2A006E" font-size="18">Menor</text><text x="145" y="96" text-anchor="middle" fill="#2A006E">0 a 29</text>
+      <text x="390" y="72" text-anchor="middle" font-weight="700" fill="#2A006E" font-size="18">Moderada</text><text x="390" y="96" text-anchor="middle" fill="#2A006E">30 a 49</text>
+      <text x="590" y="72" text-anchor="middle" font-weight="700" fill="#fff" font-size="18">Alta</text><text x="590" y="96" text-anchor="middle" fill="#fff">50 a 69</text>
+      <text x="845" y="72" text-anchor="middle" font-weight="700" fill="#fff" font-size="18">Crítica</text><text x="845" y="96" text-anchor="middle" fill="#fff">70 a 100</text>
+      <g fill="#5B5470" font-size="13"><text x="0" y="28">0</text><text x="290" y="28" text-anchor="middle">30</text><text x="490" y="28" text-anchor="middle">50</text><text x="690" y="28" text-anchor="middle">70</text><text x="1000" y="28" text-anchor="end">100</text></g>
+      <g font-weight="700" fill="#C4007F" font-size="15">
+        <text x="145" y="145" text-anchor="middle">volta em até 180 dias</text>
+        <text x="390" y="145" text-anchor="middle">até 90 dias</text>
+        <text x="590" y="145" text-anchor="middle">até 90 dias</text>
+        <text x="845" y="145" text-anchor="middle">até 30 dias</text>
+      </g>
+      <polygon points="590,165 580,185 600,185" fill="#FF00A7"/><text x="610" y="182" fill="#1E1433" font-size="13">exemplo da página 7: 56 pontos</text>
+    </g>
+  </svg>
+  <div class="grid3" style="margin-top:6mm">
+    <div class="card"><h3>O que a faixa decide</h3><p>De quanto em quanto tempo a equipe volta a conversar com a família. É o ritmo do acompanhamento.</p></div>
+    <div class="card"><h3>O que a faixa não decide</h3><p>Nem o valor da mensalidade nem, sozinha, a vaga. A vaga depende da <b>posição</b> na oferta e do número de lugares.</p></div>
+    <div class="card rosa"><h3>Nota não segura urgência</h3><p>Uma família com 20 pontos e sem comida hoje recebe ação imediata. A nota organiza a fila; a urgência é tratada fora dela.</p></div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>6</b></div>
+</section>
+
+<!-- EXEMPLO -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Exemplo fictício · do blueprint</p><h1>Calculando o IVAV de uma família</h1></div><div class="num">05</div></div>
+  <div class="grid2" style="grid-template-columns:1fr 1.25fr">
+    <div>
+      <div class="card roxo" style="margin-bottom:4mm">
+        <h3>Família Exemplo</h3>
+        <p style="margin:0">4 moradores · renda da casa R$ 2.400</p>
+        <p style="margin:0"><b>R$ 2.400 ÷ 4 = R$ 600 por pessoa</b></p>
+        <p class="nota" style="margin:1mm 0 0">R$ 600 fica entre ¼ (R$ 405,25) e ½ (R$ 810,50) do salário mínimo → <b>20 pontos</b>.</p>
+      </div>
+      <table>
+        <tr><th>Dimensão</th><th>Situação</th><th style="text-align:right">Pontos</th></tr>
+        <tr><td>Renda</td><td>R$ 600 por pessoa</td><td style="text-align:right"><b>20</b></td></tr>
+        <tr><td>Trabalho</td><td>informal</td><td style="text-align:right"><b>5</b></td></tr>
+        <tr><td>Alimentação</td><td>insegurança moderada</td><td style="text-align:right"><b>10</b></td></tr>
+        <tr><td>Moradia</td><td>aluguel pesado</td><td style="text-align:right"><b>5</b></td></tr>
+        <tr><td>Cuidado</td><td>vários dependentes</td><td style="text-align:right"><b>10</b></td></tr>
+        <tr><td>Saúde</td><td>sem barreira</td><td style="text-align:right"><b>0</b></td></tr>
+        <tr><td>Direitos</td><td>uma barreira</td><td style="text-align:right"><b>3</b></td></tr>
+        <tr><td>Rede</td><td>apoio frágil</td><td style="text-align:right"><b>3</b></td></tr>
+        <tr><td colspan="2"><b>Total</b></td><td style="text-align:right" class="big">56</td></tr>
+      </table>
+    </div>
+    <div>
+      <svg viewBox="0 0 560 210" width="100%">
+        <g font-size="12">
+          <text x="0" y="20" font-weight="700" fill="#2A006E" font-size="14">Como os 56 pontos se formam (escala de 0 a 100)</text>
+          <rect x="0" y="40" width="550" height="56" rx="8" fill="#F4F1F8"/>
+          <rect x="0" y="40" width="110" height="56" fill="#4200AC" rx="8"/><text x="55" y="73" fill="#fff" text-anchor="middle" font-weight="700">Renda 20</text>
+          <rect x="110" y="40" width="27.5" height="56" fill="#6A3FCB"/><text x="123" y="73" fill="#fff" text-anchor="middle">5</text>
+          <rect x="137.5" y="40" width="55" height="56" fill="#8E6BDE"/><text x="165" y="73" fill="#fff" text-anchor="middle">Alim. 10</text>
+          <rect x="192.5" y="40" width="27.5" height="56" fill="#A68BE6"/><text x="206" y="73" fill="#fff" text-anchor="middle">5</text>
+          <rect x="220" y="40" width="55" height="56" fill="#C4007F"/><text x="247" y="73" fill="#fff" text-anchor="middle">Cuid. 10</text>
+          <rect x="275" y="40" width="16.5" height="56" fill="#FF00A7"/><text x="283" y="73" fill="#fff" text-anchor="middle">3</text>
+          <rect x="291.5" y="40" width="16.5" height="56" fill="#FF66C4"/><text x="300" y="73" fill="#fff" text-anchor="middle">3</text>
+          <line x1="308" y1="30" x2="308" y2="108" stroke="#1E1433" stroke-width="2"/>
+          <text x="316" y="73" fill="#1E1433" font-weight="700" font-size="20">= 56</text>
+          <g fill="#7A7290" font-size="11"><text x="0" y="122">0</text><text x="165" y="122" text-anchor="middle">30</text><text x="275" y="122" text-anchor="middle">50</text><text x="385" y="122" text-anchor="middle">70</text><text x="550" y="122" text-anchor="end">100</text></g>
+          <rect x="0" y="132" width="165" height="10" fill="#E8E1F7"/><rect x="165" y="132" width="110" height="10" fill="#C9B8F0"/><rect x="275" y="132" width="110" height="10" fill="#8E6BDE"/><rect x="385" y="132" width="165" height="10" fill="#4200AC"/>
+          <polygon points="308,148 300,162 316,162" fill="#FF00A7"/>
+          <text x="308" y="184" text-anchor="middle" font-weight="700" fill="#C4007F" font-size="15">Faixa ALTA · retorno em até 90 dias</text>
+        </g>
+      </svg>
+      <p class="nota" style="margin-top:2mm">O sistema mostra exatamente esta memória de cálculo na tela de triagem:</p>
+      <div class="tela"><img src="img/tela-ivav.png" alt="Tela do IVAV com pontos por dimensão"></div>
+      <p class="nota" style="margin-top:1.5mm">Tela com dados de demonstração (outra família fictícia, total 40).</p>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>7</b></div>
+</section>
+
+<!-- RANKING -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Passo 4</p><h1>A classificação de uma oferta de vaga</h1></div><div class="num">06</div></div>
+  <div style="display:flex; align-items:center; gap:5mm; margin-bottom:5mm">
+    <div class="card roxo" style="padding:3.5mm 6mm; text-align:center"><span class="big" style="font-size:20pt">IVAV</span><br><span class="nota">da família · 0 a 100</span></div>
+    <span class="big" style="font-size:24pt; color:var(--rosa)">+</span>
+    <div class="card rosa" style="padding:3.5mm 6mm; text-align:center"><span class="big" style="font-size:20pt; color:var(--rosa-escuro)">1</span><br><span class="nota">se já tem irmão matriculado</span></div>
+    <span class="big" style="font-size:24pt; color:var(--rosa)">=</span>
+    <div class="card" style="padding:3.5mm 6mm; text-align:center; background:var(--roxo); border-color:var(--roxo)"><span class="big" style="font-size:20pt; color:#fff">Pontos</span><br><span style="color:#d9cff0; font-size:9.5pt">0 a 101 · ordem decrescente</span></div>
+    <p class="nota" style="margin:0 0 0 4mm; max-width:85mm">O ponto do irmão conta <b>uma vez</b>, tenha a criança 1 ou 3 irmãos matriculados, e nunca é usado de novo como desempate.</p>
+  </div>
+  <div class="grid2" style="grid-template-columns:1.5fr 1fr">
+    <div>
+      <p style="margin-bottom:2mm"><b>Exemplo fictício:</b> Contraturno manhã, <b>3 vagas</b>.</p>
+      <table>
+        <tr><th>Posição</th><th>Criança</th><th>IVAV</th><th>Irmão</th><th>Total</th><th>Situação</th></tr>
+        <tr><td class="big">1º</td><td>Bia (Família B)</td><td>80</td><td>0</td><td><b>80</b></td><td><span class="tag verde">vaga ofertada</span></td></tr>
+        <tr><td class="big">2º</td><td>Caio (Família C)</td><td>56</td><td><b style="color:var(--rosa-escuro)">+1</b></td><td><b>57</b></td><td><span class="tag verde">vaga ofertada</span></td></tr>
+        <tr><td class="big">3º</td><td>Duda (Família D)</td><td>56</td><td>0</td><td><b>56</b></td><td><span class="tag verde">vaga ofertada</span></td></tr>
+        <tr><td class="big">4º</td><td>Eli (Família E)</td><td>45</td><td>0</td><td><b>45</b></td><td><span class="tag amarelo">empate: aguarda decisão</span></td></tr>
+        <tr><td class="big">4º</td><td>Fê (Família F)</td><td>45</td><td>0</td><td><b>45</b></td><td><span class="tag amarelo">empate: aguarda decisão</span></td></tr>
+        <tr><td class="big">6º</td><td>Ana (Família A)</td><td>30</td><td>0</td><td><b>30</b></td><td><span class="tag">lista de espera</span></td></tr>
+      </table>
+      <p class="nota" style="margin-top:2mm">Caio e Duda têm o mesmo IVAV (56). O ponto do irmão coloca Caio na frente.</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4mm">
+      <div class="card amarelo"><h3>Empate</h3><p style="margin:0">Vale só o critério publicado no edital. Sem critério, vai para a Diretoria, com o motivo registrado.</p></div>
+      <div class="card"><h3>Cada linha explica a posição</h3><p style="margin:0">Data da inscrição, versão do IVAV, pontos, bônus do irmão e total. Correção validada recalcula a lista e guarda a posição anterior.</p></div>
+      <div class="card rosa"><h3>Quem vê</h3><p style="margin:0">Só a equipe. O professor não vê a classificação; a família recebe só o próprio resultado, pelo VZ-11.</p></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>8</b></div>
+</section>
+
+<!-- IVAV x EDITAL -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">O ponto que mais confunde</p><h1>Primeiro da fila não quer dizer bolsa integral</h1></div><div class="num">07</div></div>
+  <div class="grid2">
+    <div class="card roxo" style="border-width:2px">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start"><h2>Família B</h2><span class="tag">fictícia</span></div>
+      <p class="nota">Renda R$ 1.300 por pessoa, mas sem trabalho fixo, insegurança alimentar grave, moradia irregular, cuidado intenso sem apoio, barreira severa de saúde e sem rede.</p>
+      <svg viewBox="0 0 440 140" width="100%"><g font-size="13">
+        <text x="0" y="18" font-weight="700" fill="#4200AC">IVAV (situação inteira)</text>
+        <rect x="0" y="28" width="440" height="26" rx="6" fill="#fff"/><rect x="0" y="28" width="352" height="26" rx="6" fill="#4200AC"/><text x="344" y="46" fill="#fff" text-anchor="end" font-weight="700">80 · crítica</text>
+        <text x="0" y="86" font-weight="700" fill="#C4007F">Edital (só renda por pessoa)</text>
+        <rect x="0" y="96" width="440" height="26" rx="6" fill="#fff"/><rect x="0" y="96" width="350" height="26" rx="6" fill="#FF00A7" opacity=".85"/><text x="342" y="114" fill="#fff" text-anchor="end" font-weight="700">R$ 1.300 · faixa ¾ a 1 SM</text>
+      </g></svg>
+      <div style="display:flex; gap:3mm; margin-top:2mm"><span class="tag verde" style="font-size:10pt">1º na fila</span><span class="tag rosa" style="font-size:10pt">bolsa parcial 50%: paga R$ 150</span></div>
+    </div>
+    <div class="card rosa" style="border-width:2px">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start"><h2 style="color:var(--rosa-escuro)">Família A</h2><span class="tag rosa">fictícia</span></div>
+      <p class="nota">Renda R$ 700 por pessoa, trabalho regular, comida garantida, rede de apoio, aluguel pesado e um dependente com apoio.</p>
+      <svg viewBox="0 0 440 140" width="100%"><g font-size="13">
+        <text x="0" y="18" font-weight="700" fill="#4200AC">IVAV (situação inteira)</text>
+        <rect x="0" y="28" width="440" height="26" rx="6" fill="#fff"/><rect x="0" y="28" width="132" height="26" rx="6" fill="#4200AC"/><text x="140" y="46" fill="#2A006E" font-weight="700">30 · moderada</text>
+        <text x="0" y="86" font-weight="700" fill="#C4007F">Edital (só renda por pessoa)</text>
+        <rect x="0" y="96" width="440" height="26" rx="6" fill="#fff"/><rect x="0" y="96" width="190" height="26" rx="6" fill="#FF00A7" opacity=".85"/><text x="198" y="114" fill="#C4007F" font-weight="700">R$ 700 · até ½ SM</text>
+      </g></svg>
+      <div style="display:flex; gap:3mm; margin-top:2mm"><span class="tag" style="font-size:10pt">6º na fila · espera</span><span class="tag verde" style="font-size:10pt">se entrar: bolsa integral, R$ 0</span></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:5mm">
+    <div class="card"><h3>Por que réguas diferentes?</h3><p style="margin:0">A fila prioriza <b>quem mais precisa</b> do contraturno. A contribuição segue uma <b>tabela igual para todos</b>, só pela renda.</p></div>
+    <div class="card"><h3>Cortes de renda diferentes</h3><p style="margin:0">IVAV: ¼, ½ e 1 salário mínimo. Edital (proposta): ½, ¾ e 1. Não é erro: cada régua responde a uma pergunta.</p></div>
+    <div class="card amarelo"><h3>Para explicar à família</h3><p style="margin:0">"A vaga saiu pela análise da situação de vocês. O valor segue a mesma tabela de todas as famílias, pela renda por pessoa."</p></div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>9</b></div>
+</section>
+
+<!-- DECISÃO E CONTINUIDADE -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Passo 5</p><h1>Decisão, vaga e o que acontece depois</h1></div><div class="num">08</div></div>
+  <div class="grid2" style="grid-template-columns:1.2fr 1fr">
+    <div>
+      <svg viewBox="0 0 560 300" width="100%">
+        <defs><marker id="a4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4200AC"/></marker></defs>
+        <g font-size="13">
+          <rect x="190" y="0" width="180" height="46" rx="10" fill="#4200AC"/><text x="280" y="20" fill="#fff" text-anchor="middle" font-weight="700">Coordenação decide</text><text x="280" y="37" fill="#d9cff0" text-anchor="middle">e registra o motivo</text>
+          <line x1="280" y1="46" x2="90" y2="96" stroke="#4200AC" stroke-width="2" marker-end="url(#a4)"/>
+          <line x1="280" y1="46" x2="280" y2="96" stroke="#4200AC" stroke-width="2" marker-end="url(#a4)"/>
+          <line x1="280" y1="46" x2="470" y2="96" stroke="#4200AC" stroke-width="2" marker-end="url(#a4)"/>
+          <rect x="10" y="100" width="160" height="50" rx="10" fill="#E3F4EC"/><text x="90" y="122" text-anchor="middle" font-weight="700" fill="#1F8A5B">Aprovada</text><text x="90" y="140" text-anchor="middle" fill="#1F8A5B">vaga ofertada</text>
+          <rect x="200" y="100" width="160" height="50" rx="10" fill="#FFF7CC"/><text x="280" y="122" text-anchor="middle" font-weight="700" fill="#5a4a00">Lista de espera</text><text x="280" y="140" text-anchor="middle" fill="#5a4a00">com a posição</text>
+          <rect x="390" y="100" width="160" height="50" rx="10" fill="#FFE5F6"/><text x="470" y="122" text-anchor="middle" font-weight="700" fill="#C4007F">Não aprovada</text><text x="470" y="140" text-anchor="middle" fill="#C4007F">com motivo claro</text>
+          <rect x="10" y="175" width="540" height="36" rx="10" fill="#EFE8FB"/><text x="280" y="198" text-anchor="middle" fill="#2A006E"><tspan font-weight="700">VZ-11</tspan> comunica a decisão · a família tem <tspan font-weight="700">10 dias</tspan> para pedir revisão</text>
+          <line x1="90" y1="212" x2="90" y2="230" stroke="#1F8A5B" stroke-width="2" marker-end="url(#a4)"/>
+          <rect x="10" y="235" width="540" height="56" rx="10" fill="#fff" stroke="#DAD3EA"/>
+          <text x="25" y="258" fill="#1E1433"><tspan font-weight="700">Aceite → faixa do edital → VZ-04 ou VZ-05 → documentos → matrícula</tspan></text>
+          <text x="25" y="278" fill="#5B5470">Recusou ou não respondeu? A vaga volta e a equipe liga para a próxima.</text>
+        </g>
+      </svg>
+      <p class="nota">A última vaga é reservada de forma que duas pessoas não fiquem com ela ao mesmo tempo. O sistema nunca confirma o próximo da fila sozinho.</p>
+    </div>
+    <div>
+      <h3>Depois da matrícula</h3>
+      <svg viewBox="0 0 420 200" width="100%">
+        <g font-size="12">
+          <line x1="10" y1="60" x2="410" y2="60" stroke="#DAD3EA" stroke-width="4"/>
+          <g fill="#4200AC"><circle cx="20" cy="60" r="9"/><circle cx="210" cy="60" r="9"/><circle cx="400" cy="60" r="9" fill="#FF00A7"/></g>
+          <text x="10" y="40" font-weight="700" fill="#2A006E">1º semestre</text>
+          <text x="210" y="40" text-anchor="middle" font-weight="700" fill="#2A006E">2º semestre</text>
+          <text x="400" y="40" text-anchor="end" font-weight="700" fill="#C4007F">12 meses</text>
+          <text x="10" y="88" fill="#5B5470">contrato VZ-02</text><text x="10" y="104" fill="#5B5470">e VZ-03</text>
+          <text x="210" y="88" text-anchor="middle" fill="#5B5470">novo contrato,</text><text x="210" y="104" text-anchor="middle" fill="#5B5470">sem nova entrevista</text>
+          <text x="410" y="88" text-anchor="end" fill="#5B5470">nova entrevista,</text><text x="410" y="104" text-anchor="end" fill="#5B5470">novo IVAV e novo</text><text x="410" y="120" text-anchor="end" fill="#5B5470">termo VZ-04/05</text>
+          <rect x="10" y="145" width="400" height="44" rx="10" fill="#FFE5F6"/><text x="210" y="165" text-anchor="middle" fill="#C4007F" font-weight="700">Aviso à família 30 dias antes de vencer</text><text x="210" y="181" text-anchor="middle" fill="#C4007F">o termo de bolsa</text>
+        </g>
+      </svg>
+      <div class="card roxo" style="margin-top:3mm"><h3>Quem já está matriculado</h3><p style="margin:0">Segue pela continuidade. A nova entrevista anual <b>não</b> coloca a criança de volta na disputa por vaga nova.</p></div>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa</span><b>10</b></div>
+</section>
+
+<!-- REGRAS + STATUS -->
+<section class="pg">
+  <div class="topo"><div><p class="eyebrow">Para guardar</p><h1>Regras de ouro e o que ainda falta</h1></div><div class="num">09</div></div>
+  <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+    <div class="card roxo">
+      <h3>Regras de ouro</h3>
+      <ul class="limpa">
+        <li><b>Urgência primeiro.</b> Fome, risco ou proteção: ação na hora, fora da fila.</li>
+        <li><b>Dado desconhecido fica em branco.</b> Nunca vira zero.</li>
+        <li><b>Fila e mensalidade são réguas diferentes.</b> IVAV ordena; edital define o valor.</li>
+        <li><b>Irmão vale +1, uma vez só.</b></li>
+        <li><b>Empate sem regra vai à Diretoria.</b> Ninguém escolhe "no olho".</li>
+        <li><b>Toda decisão tem motivo, data e quem decidiu.</b> A família pode pedir revisão.</li>
+        <li><b>Pontuação e relato social não vão para o contrato</b> nem para o professor.</li>
+      </ul>
+    </div>
+    <div>
+      <table>
+        <tr><th>Parte</th><th>Situação</th></tr>
+        <tr><td>Entrevista por seções, EBIA, IVAV com memória</td><td><span class="tag verde">funciona</span></td></tr>
+        <tr><td>Faixas e prazos de retorno</td><td><span class="tag verde">funciona</span></td></tr>
+        <tr><td>Ofertas, classificação, decisão, reserva da vaga</td><td><span class="tag">em construção</span></td></tr>
+        <tr><td>Modalidade (VZ-04/VZ-05) e pacote de documentos</td><td><span class="tag">em construção</span></td></tr>
+      </table>
+      <h3 style="margin-top:5mm">Depende da Diretoria</h3>
+      <ul class="limpa">
+        <li>Aprovar os pontos do IVAV (hoje, minuta inicial).</li>
+        <li>Decidir se mãe solo ganha bônus próprio.</li>
+        <li>Publicar o critério de desempate no edital.</li>
+        <li>Aprovar a tabela do edital (proposta: R$ 0 / 75 / 150 / 300 por mês, valor de referência R$ 300).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape"><span>Vosz Acompanha · Playbook IVAV, fila e bolsa · fontes: blueprint (seções 5 e 6, anexos D e I) e kit de documentos v1.1</span><b>11</b></div>
+</section>
+
+</body>
+</html>
